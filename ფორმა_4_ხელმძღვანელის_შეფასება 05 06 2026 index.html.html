@@ -1,0 +1,2646 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tourinvest Group Performance Evaluation Form</title>
+<style>
+  :root {
+    --navy: #1e2d4a;
+    --navy-mid: #2d4a6b;
+    --steel: #3a6b9a;
+    --teal: #4fa8c8;
+    --teal-light: #e8f4f8;
+    --gold: #c9a84c;
+    --green: #2e7d52;
+    --green-light: #e8f5ee;
+    --amber: #b8650a;
+    --amber-light: #fff4e6;
+    --red: #c0392b;
+    --red-light: #fdf0ee;
+    --gray-100: #f4f6f8;
+    --gray-200: #e8ecf0;
+    --gray-300: #d0d7de;
+    --gray-500: #7a8a9a;
+    --gray-700: #4a5568;
+    --text: #1a2332;
+    --text-muted: #5a6a7a;
+    --white: #ffffff;
+    --border: #c8d4de;
+    --shadow: 0 2px 8px rgba(30,45,74,0.12);
+    --shadow-lg: 0 6px 24px rgba(30,45,74,0.16);
+    --radius: 6px;
+    --radius-lg: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--text);
+    background: #dce4ed;
+    min-height: 100vh;
+    padding: 24px;
+  }
+
+  .form-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--white);
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  /* HEADER */
+  .form-header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 28px 36px 22px;
+    border-bottom: 4px solid var(--teal);
+  }
+  .form-header .org-line {
+    font-family: 'Georgia', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 10px;
+    font-weight: normal;
+  }
+  .form-header h1 {
+    font-size: 22px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    color: var(--white);
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .form-header .subtitle {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 12px;
+  }
+  .form-header .legal-tag {
+    display: inline-block;
+    background: rgba(79,168,200,0.2);
+    border: 1px solid rgba(79,168,200,0.4);
+    color: var(--teal);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+  }
+
+  /* FORM BODY */
+  .form-body { padding: 28px 36px 36px; }
+
+  /* NOTICE */
+  .notice-box {
+    background: var(--teal-light);
+    border-left: 4px solid var(--teal);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    font-size: 12.5px;
+    color: var(--navy-mid);
+    line-height: 1.6;
+  }
+  .notice-box strong { color: var(--navy); }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 28px;
+    page-break-inside: avoid;
+  }
+  .section-title {
+    background: var(--navy);
+    color: var(--white);
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .sec-num {
+    background: var(--teal);
+    color: var(--white);
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+  .section-body {
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 18px 20px;
+    background: var(--white);
+  }
+
+  /* GRID */
+  .info-grid {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .info-grid-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  .info-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .info-grid-2 { grid-template-columns: 1fr 1fr; }
+
+  .field-group { display: flex; flex-direction: column; gap: 4px; }
+  .field-label {
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .field-label .req { color: var(--red); margin-left: 2px; }
+  .field-input {
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+    line-height: 1.5;
+    height: 36px;
+  }
+
+
+
+  .field-input:focus {
+    outline: none;
+    border-color: var(--teal);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(79,168,200,0.15);
+  }
+  .field-input.invalid { border-color: var(--red); background: var(--red-light); }
+
+  /* STAGE SELECTOR */
+  .stage-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 4px;
+  }
+  .stage-option {
+    flex: 1;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    background: var(--gray-100);
+  }
+  .stage-option:hover { border-color: var(--teal); background: var(--teal-light); }
+  .stage-option input[type="radio"] { accent-color: var(--teal); width: 16px; height: 16px; }
+  .stage-option span { font-size: 13px; color: var(--navy); }
+  .stage-option.selected {
+    border-color: var(--teal);
+    background: var(--teal-light);
+  }
+
+  /* POSITION TYPE TABLE */
+  .pos-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-top: 14px;
+  }
+  .pos-table thead th {
+    background: var(--navy);
+    color: var(--white);
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: left;
+    letter-spacing: 0.3px;
+    vertical-align: middle;
+    line-height: 1.4;
+  }
+  .pos-table thead th:not(:first-child) { text-align: center; }
+  .pos-table thead th small { font-size: 11.5px; opacity: 0.85; display: block; margin-top: 3px; }
+  .pos-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .pos-table tbody tr:last-child { border-bottom: none; }
+  .pos-table tbody tr:hover { background: var(--gray-100); }
+  .pos-table tbody tr.selected-row {
+    background: var(--teal-light);
+    border-color: var(--teal);
+  }
+  .pos-table td {
+    padding: 7px 10px;
+    font-size: 12.5px;
+    vertical-align: middle;
+    line-height: 1.4;
+  }
+  .pos-table td:not(:first-child) { text-align: center; }
+  .pos-table td[style*="text-align:left"] { text-align: left !important; }
+  .pos-table .radio-cell { width: 30px; padding: 6px 8px; }
+  .pos-table .pct {
+    font-weight: bold;
+    color: var(--navy-mid);
+    font-size: 15px;
+  }
+  .pos-table .na {
+    color: var(--gray-500);
+    font-size: 12.5px;
+    font-style: italic;
+  }
+  .pos-table input[type="radio"] { accent-color: var(--teal); width: 17px; height: 17px; cursor: pointer; }
+
+  /* INSTRUCTION BOX */
+  .instr-box {
+    background: var(--gray-100);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--steel);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    font-size: 12.5px;
+    color: var(--gray-700);
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+  .instr-box strong { color: var(--navy); }
+
+  /* SCORE THRESHOLDS */
+  .threshold-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .threshold-card {
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .threshold-card.good { background: var(--green-light); border: 1px solid #a8d5b5; }
+  .threshold-card.warn { background: var(--amber-light); border: 1px solid #f0c080; }
+  .threshold-card.bad  { background: var(--red-light); border: 1px solid #f0a090; }
+  .threshold-card .t-label {
+    font-weight: bold;
+    margin-bottom: 4px;
+    font-size: 11.5px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  .threshold-card.good .t-label { color: var(--green); }
+  .threshold-card.warn .t-label { color: var(--amber); }
+  .threshold-card.bad  .t-label { color: var(--red); }
+
+  /* SCORE GUIDE */
+  .score-guide {
+    background: var(--gray-100);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  }
+  .score-guide-title {
+    font-size: 11.5px;
+    font-weight: bold;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .score-guide-items { display: flex; flex-direction: column; gap: 4px; }
+  .score-guide-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 12.5px;
+  }
+  .score-guide-num {
+    background: var(--navy);
+    color: var(--white);
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: bold;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* EVAL BLOCK */
+  .eval-block {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 14px;
+    page-break-inside: avoid;
+  }
+  .eval-block-header {
+    background: var(--gray-100);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .eval-block-num {
+    background: var(--navy-mid);
+    color: var(--white);
+    min-width: 32px; height: 32px;
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .eval-block-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--navy);
+    line-height: 1.35;
+    margin-bottom: 3px;
+  }
+  .eval-block-desc {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .eval-block-desc .orient-label {
+    display: block !important;
+    font-weight: bold;
+    color: var(--navy-mid);
+    margin-top: 6px;
+  }
+  .eval-block-body { padding: 14px 16px; }
+
+  /* SCORE ROW */
+  .score-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .score-label {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+  .score-btn {
+    width: 42px; height: 42px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--gray-500);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .score-btn:hover { border-color: var(--teal); color: var(--navy); }
+  .score-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+    box-shadow: 0 2px 8px rgba(30,45,74,0.3);
+  }
+  .score-btn.active[data-val="1"] { background: var(--red); border-color: var(--red); }
+  .score-btn.active[data-val="2"] { background: var(--amber); border-color: var(--amber); }
+  .score-btn.active[data-val="3"] { background: var(--steel); border-color: var(--steel); }
+  .score-btn.active[data-val="4"] { background: var(--green); border-color: var(--green); }
+  .score-btn.active[data-val="5"] { background: #1a5c3a; border-color: #1a5c3a; }
+
+  /* COMMENT */
+  .comment-label {
+    font-size: 11.5px;
+    font-weight: bold;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .comment-label::before {
+    content: '✎';
+    color: var(--teal);
+    font-size: 14px;
+  }
+  .comment-hint {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 6px;
+  }
+  textarea {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--gray-100);
+    resize: vertical;
+    min-height: 72px;
+    transition: border-color 0.2s, background 0.2s;
+    line-height: 1.5;
+  }
+  textarea:focus {
+    outline: none;
+    border-color: var(--teal);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(79,168,200,0.15);
+  }
+  textarea.invalid { border-color: var(--red); background: var(--red-light); }
+
+  /* BLOCK B SECTION HEADER */
+  .block-sub-header {
+    background: linear-gradient(135deg, var(--navy-mid), var(--steel));
+    color: var(--white);
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: var(--radius) var(--radius) 0 0;
+    margin-top: 20px;
+    margin-bottom: 0;
+    letter-spacing: 0.3px;
+  }
+
+  /* OPEN QUESTION */
+  .open-question {
+    margin-bottom: 16px;
+    page-break-inside: avoid;
+  }
+  .open-question label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--navy);
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+  .open-question label .req { color: var(--red); }
+
+  /* SCORE SUMMARY TABLE */
+  .score-summary {
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-top: 10px;
+  }
+  .score-summary table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .score-summary thead th {
+    background: var(--navy);
+    color: var(--white);
+    padding: 8px 14px;
+    font-size: 11.5px;
+    text-align: left;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+  }
+  .score-summary tbody tr { border-bottom: 1px solid var(--border); }
+  .score-summary tbody tr:last-child { border-bottom: none; }
+  .score-summary tbody td {
+    padding: 10px 14px;
+    font-size: 13px;
+    vertical-align: middle;
+  }
+  .score-summary .score-val {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--navy);
+    text-align: center;
+  }
+  .score-summary .score-pct {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+  .score-summary .final-row { background: var(--navy); }
+  .score-summary .final-row td { color: var(--white); }
+  .score-summary .final-row .score-val { color: var(--teal); font-size: 22px; }
+  .score-summary .final-row .score-pct { color: rgba(255,255,255,0.6); }
+  .score-calc { color: var(--text-muted); font-size: 12px; }
+
+  /* RECOMMENDATION */
+  .rec-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .rec-option {
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .rec-option:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+  .rec-option.rec-pass { border-color: #a8d5b5; background: var(--green-light); }
+  .rec-option.rec-monitor { border-color: #f0c080; background: var(--amber-light); }
+  .rec-option.rec-terminate { border-color: #f0a090; background: var(--red-light); }
+  .rec-option.selected.rec-pass { background: var(--green); border-color: var(--green); }
+  .rec-option.selected.rec-monitor { background: var(--amber); border-color: var(--amber); }
+  .rec-option.selected.rec-terminate { background: var(--red); border-color: var(--red); }
+  .rec-option.selected { color: var(--white); }
+  .rec-option input[type="radio"] { display: none; }
+  .rec-icon { font-size: 22px; margin-bottom: 6px; display: block; }
+  .rec-title { font-size: 12.5px; font-weight: bold; line-height: 1.3; }
+  .rec-desc { font-size: 11px; opacity: 0.75; margin-top: 4px; line-height: 1.4; }
+
+  /* ANNEX */
+  .annex-wrapper {
+    display: none;
+    margin-top: 28px;
+    border-top: 3px solid var(--teal);
+    padding-top: 24px;
+  }
+  .annex-wrapper.visible { display: block; }
+  .annex-header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 20px 28px 16px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    margin-bottom: 0;
+  }
+  .annex-header .annex-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .annex-header h2 {
+    font-size: 18px;
+    font-weight: normal;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .annex-header .annex-sub { font-size: 12px; color: rgba(255,255,255,0.6); }
+  .annex-body {
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 20px 22px;
+  }
+
+  /* GOAL BLOCK */
+  .goal-block {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    overflow: hidden;
+    page-break-inside: avoid;
+  }
+  .goal-block-header {
+    background: var(--gray-100);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .goal-num {
+    background: var(--teal);
+    color: var(--white);
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+  .goal-title-input {
+    flex: 1;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 13px;
+    background: var(--white);
+    color: var(--text);
+  }
+  .goal-title-input:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(79,168,200,0.15);
+  }
+  .goal-block-body { padding: 12px 14px; }
+
+  /* STATUS OPTIONS */
+  .status-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .status-btn {
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11.5px;
+    cursor: pointer;
+    background: var(--white);
+    color: var(--gray-700);
+    transition: all 0.2s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .status-btn:hover { border-color: var(--steel); color: var(--navy); }
+  .status-btn.active { background: var(--navy); border-color: var(--navy); color: var(--white); }
+  .status-btn.needs-final {
+    border-color: var(--amber);
+    color: var(--amber);
+    font-weight: bold;
+  }
+  .status-btn.needs-final.active { background: var(--amber); color: var(--white); }
+  .stage-5month .status-btn.needs-final { display: none; }
+
+  /* SIGNATURE */
+  .sig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .sig-box {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    background: var(--white);
+  }
+  .sig-box-title {
+    font-size: 11.5px;
+    font-weight: bold;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .sig-line {
+    border-top: 1.5px solid var(--border);
+    margin: 18px 0 4px;
+  }
+  .sig-line-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  /* AUTO RESULT PANEL */
+  .auto-result {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin: 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .auto-result .final-score-big {
+    font-size: 36px;
+    font-weight: bold;
+    color: var(--teal);
+    flex-shrink: 0;
+    min-width: 60px;
+    text-align: center;
+  }
+  .auto-result .rec-text {
+    font-size: 14px;
+    color: var(--white);
+    line-height: 1.45;
+  }
+  .auto-result .rec-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 6px;
+  }
+  .rec-badge.pass { background: var(--green); }
+  .rec-badge.monitor { background: var(--amber); }
+  .rec-badge.terminate { background: var(--red); }
+  .rec-badge.pending { background: var(--gray-500); }
+
+  /* VALIDATION ERROR */
+  .validation-msg {
+    background: var(--red-light);
+    border: 1px solid #f0a090;
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: var(--red);
+    margin-top: 8px;
+    display: none;
+  }
+  .validation-msg.visible { display: block; }
+
+  /* ACTION BUTTONS */
+  .action-bar {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .btn {
+    padding: 10px 24px;
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+  .btn-outline {
+    background: var(--white);
+    border: 2px solid var(--border);
+    color: var(--gray-700);
+  }
+  .btn-outline:hover { border-color: var(--navy); color: var(--navy); }
+  .btn-primary {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .btn-primary:hover { background: var(--navy-mid); box-shadow: var(--shadow); }
+
+  /* PRINT */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: white; padding: 0; font-size: 12px; }
+    .form-wrapper { box-shadow: none; border-radius: 0; max-width: 100%; }
+    .action-bar, .btn { display: none !important; }
+    .flatpickr-calendar { display: none !important; }
+    .section { page-break-inside: avoid; }
+    .eval-block { page-break-inside: avoid; }
+    .goal-block { page-break-inside: avoid; }
+    .score-btn { border: 1.5px solid #ccc; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; font-weight: bold; }
+    .score-btn.active { background: #1e2d4a !important; color: white !important; border-color: #1e2d4a !important; }
+    .score-btn.active[data-val="1"] { background: #c0392b !important; border-color: #c0392b !important; }
+    .score-btn.active[data-val="2"] { background: #b8650a !important; border-color: #b8650a !important; }
+    .score-btn.active[data-val="3"] { background: #3a6b9a !important; border-color: #3a6b9a !important; }
+    .score-btn.active[data-val="4"] { background: #2e7d52 !important; border-color: #2e7d52 !important; }
+    .score-btn.active[data-val="5"] { background: #1a5c3a !important; border-color: #1a5c3a !important; }
+    .pos-table tbody tr.selected-row { background: #e8f4f8 !important; }
+    .auto-result { background: #1e2d4a !important; color: white !important; }
+    .section-title { background: #1e2d4a !important; color: white !important; }
+    .form-header { background: #1e2d4a !important; }
+    .score-summary .final-row { background: #1e2d4a !important; }
+    .score-summary .final-row td { color: white !important; }
+    .rec-badge.pass { background: #2e7d52 !important; color: white !important; }
+    .rec-badge.monitor { background: #b8650a !important; color: white !important; }
+    .rec-badge.terminate { background: #c0392b !important; color: white !important; }
+    textarea { border: 1px solid #ccc; background: white; }
+    .field-input { background: white; border: 1px solid #ccc; }
+    .validation-msg { display: none !important; }
+    .tip-box { display: none !important; }
+    .stage-hint { display: none !important; }
+  }
+
+  /* FOOTNOTE */
+  .footnote {
+    font-size: 11px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    margin-top: 16px;
+    padding-top: 10px;
+    line-height: 1.6;
+  }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+  .block-g-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  /* TOOLTIPS */
+  .tip-wrap {
+    position: relative;
+    display: inline-block;
+    cursor: help;
+  }
+  .tip-wrap .tip-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 11px;
+    height: 11px;
+    background: var(--steel);
+    color: var(--white);
+    border-radius: 50%;
+    font-size: 8px;
+    font-weight: bold;
+    font-style: normal;
+    margin-left: 3px;
+    vertical-align: middle;
+    flex-shrink: 0;
+    line-height: 1;
+    opacity: 0.7;
+  }
+  .tip-wrap .tip-box {
+    display: none;
+    position: fixed;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 12px;
+    line-height: 1.6;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    width: 300px;
+    max-width: 300px;
+    white-space: normal;
+    word-wrap: break-word;
+    z-index: 9999;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    pointer-events: none;
+    font-weight: normal;
+    font-style: normal;
+    box-sizing: border-box;
+  }
+  .tip-wrap:hover .tip-box {
+    display: block;
+  }
+  @media print {
+    .tip-wrap .tip-box { display: none !important; }
+    .tip-icon { display: none !important; }
+  }
+</style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
+  <style>
+    .flatpickr-input { cursor: pointer !important; }
+    .flatpickr-calendar { font-family: 'Georgia', serif; }
+  </style>
+</head>
+<body>
+
+<div class="form-wrapper">
+
+  <!-- HEADER -->
+  <div class="form-header">
+    <div class="org-line">Tourinvest Group &nbsp;·&nbsp; ტურინვესტ ჯგუფი</div>
+    <h1>ხელმძღვანელის შეფასების ფორმა</h1>
+    <div class="subtitle">გამოსაცდელი ვადის შეფასება</div>
+    <span class="legal-tag">სამართლებრივი საფუძველი: საქართველოს შრომის კოდექსის მე-17 მუხლი</span>
+  </div>
+
+  <div class="form-body">
+
+    <!-- NOTICE -->
+    <div class="notice-box">
+      <strong>მნიშვნელოვანი:</strong> აღნიშნული ფორმა წარმოადგენს გამოსაცდელი ვადის შეფასების პროცესის ნაწილს და გამოიყენება დასაქმებულის თვითშეფასებასთან (ფორმა 3) ერთობლიობაში. ხელმძღვანელის შეფასება ეფუძნება პოზიციისთვის განსაზღვრულ შეფასების კრიტერიუმებსა და შეწონილ ქულებს. ყველა ველის შევსება სავალდებულოა. თითოეული შეფასება უნდა იყოს დასაბუთებული კონკრეტული ფაქტებით, მაგალითებით ან სამუშაო პროცესთან დაკავშირებული გარემოებებით.
+    </div>
+
+    <!-- SECTION 1: BASIC INFO -->
+    <div class="section">
+      <div class="section-title">
+        <span class="sec-num">1</span>
+        ძირითადი ინფორმაცია
+      </div>
+      <div class="section-body">
+
+        <div class="info-grid info-grid-2" style="margin-bottom:14px;">
+          <div class="field-group">
+            <label class="field-label">კომპანია <span class="req">*</span></label>
+            <select class="field-input req-field" id="f-company" onchange="checkBasicInfo()" style="cursor:pointer;">
+              <option value="">— აირჩიეთ —</option>
+              <option value="შპს „არგო ანური"">შპს „არგო ანური"</option>
+              <option value="შპს „ტურინვესტ ჰოსფითალითი"">შპს „ტურინვესტ ჰოსფითალითი"</option>
+              <option value="შპს „ჯი ელ აი"">შპს „ჯი ელ აი"</option>
+              <option value="შპს „ტურინვესტ ჯგუფი"">შპს „ტურინვესტ ჯგუფი"</option>
+              <option value="შპს „ტურინვესტი"">შპს „ტურინვესტი"</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">სახელი, გვარი <span class="req">*</span></label>
+            <input type="text" class="field-input req-field" id="f-name" oninput="checkBasicInfo()" placeholder="">
+          </div>
+          <div class="field-group">
+            <label class="field-label">პოზიცია <span class="req">*</span></label>
+            <textarea class="req-field" id="f-position" oninput="checkBasicInfo()" placeholder="" rows="3" style="width:100%;border:1.5px solid var(--border);border-radius:var(--radius);padding:8px 10px;font-family:inherit;font-size:13px;color:var(--text);background:var(--white);resize:vertical;min-height:72px;transition:border-color 0.2s,background 0.2s;line-height:1.5;"></textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label">დეპარტამენტი <span class="req">*</span></label>
+            <textarea class="req-field" id="f-dept" oninput="checkBasicInfo()" placeholder="" rows="3" style="width:100%;border:1.5px solid var(--border);border-radius:var(--radius);padding:8px 10px;font-family:inherit;font-size:13px;color:var(--text);background:var(--white);resize:vertical;min-height:72px;transition:border-color 0.2s,background 0.2s;line-height:1.5;"></textarea>
+          </div>
+        </div>
+        <div class="info-grid info-grid-3" style="margin-bottom:14px;">
+          <div class="field-group">
+            <label class="field-label">სამუშაოს დაწყების თარიღი <span class="req">*</span></label>
+            <input type="text" class="field-input req-field" id="f-startdate" placeholder="დ-თვ-წ" readonly>
+          </div>
+          <div class="field-group">
+            <label class="field-label">შეფასების თარიღი <span class="req">*</span></label>
+            <input type="text" class="field-input req-field" id="f-evaldate" placeholder="დ-თვ-წ" readonly>
+          </div>
+          <div class="field-group">
+            <label class="field-label">შეფასების ეტაპი</label>
+            <div id="stage-display" style="border:1.5px solid var(--border);border-radius:var(--radius);padding:8px 12px;font-size:13px;font-weight:bold;color:var(--navy);background:var(--white);min-height:36px;line-height:20px;">—</div>
+            <input type="radio" name="stage" value="3month" id="stage-3mo-input" style="display:none;" onchange="onStageChange();checkBasicInfo()">
+            <input type="radio" name="stage" value="5month" id="stage-5mo-input" style="display:none;" onchange="onStageChange();checkBasicInfo()">
+          </div>
+        </div>
+        <div class="info-grid" style="grid-template-columns:1fr;gap:12px;">
+          <div class="field-group">
+            <label class="field-label">უშუალო ხელმძღვანელის სახელი, გვარი და პოზიცია <span class="req">*</span></label>
+            <input type="text" class="field-input req-field" id="f-manager" oninput="checkBasicInfo()" placeholder="მაგ.: დავით ბერიძე, ოპერაციების მენეჯერი">
+          </div>
+          <div class="field-group">
+            <label class="field-label">HR სპეციალისტის სახელი და გვარი <span class="req">*</span></label>
+            <input type="text" class="field-input req-field" id="f-hr" oninput="checkBasicInfo()" placeholder="">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: POSITION TYPE & WEIGHTING -->
+    <div class="section" id="section-pos-type" style="display:none;">
+      <div class="section-title">
+        <span class="sec-num">2</span>
+        პოზიციის ტიპი და შეწონვის სქემა
+      </div>
+      <div class="section-body">
+        <div class="instr-box">
+          <strong>ინსტრუქცია:</strong> აირჩიეთ პოზიციის შესაბამისი შეფასების სქემა და გამოიყენეთ განსაზღვრული შეწონვის პრინციპი.
+          <div class="threshold-grid">
+            <div class="threshold-card good">
+              <div class="t-label">✓ მიმდინარე მოლოდინს აკმაყოფილებს<span class="tip-wrap"><span class="tip-icon">?</span><span class="tip-box">საბოლოო შეწონილი ქულა ≥ 3.0 და ყველა ბლოკის საშუალო ≥ 3.0. ეს ნიშნავს, რომ თანამშრომელი გამოსაცდელ ვადას წარმატებით ასრულებს.</span></span></div>
+            </div>
+            <div class="threshold-card warn">
+              <div class="t-label">⚠ დამატებითი განვითარება / მონიტორინგი<span class="tip-wrap"><span class="tip-icon">?</span><span class="tip-box">ვრცელდება მხოლოდ 3-თვიანი შეფასებისას. ქულა 2.5–2.99 და ყველა ბლოკი ≥ 2.5. საჭიროა განვითარების გეგმა. 5-თვიანი შეფასებისას ეს კატეგორია არ გამოიყენება.</span></span></div>
+            </div>
+            <div class="threshold-card bad">
+              <div class="t-label">✗ შრომითი ურთიერთობის შეწყვეტის ინიცირება<span class="tip-wrap"><span class="tip-icon">?</span><span class="tip-box">ქულა < 2.5 ან ნებისმიერი ბლოკის საშუალო < 2.5, ან კრიტიკული დარღვევა. ამ შემთხვევაში HR-ი იწყებს შრომითი ურთიერთობის შეწყვეტის პროცედურას.</span></span></div>
+            </div>
+          </div>
+        </div>
+
+        <table class="pos-table" id="pos-table">
+          <thead>
+            <tr>
+              <th colspan="2" style="text-align:left;vertical-align:middle;font-size:13px;">პოზიციის ტიპის შემოხაზვა *</th>
+              <th style="vertical-align:bottom;">ბლოკი - ა<br><small>ოპერაციული ეფექტიანობის შეფასება</small></th>
+              <th style="vertical-align:bottom;">ბლოკი - ბ<br><small>ქცევის და კომპეტენციების შეფასება</small></th>
+              <th style="vertical-align:bottom;">ბლოკი - გ<br><small>სამუშაო მიზნებისა და შედეგების შეფასება</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-postype="operational" onclick="selectPos('operational', this)">
+              <td class="radio-cell" style="vertical-align:middle;"><input type="radio" name="postype" value="operational"></td>
+              <td style="text-align:left;padding-left:10px;vertical-align:middle;">
+                <div style="font-weight:bold;color:var(--navy);font-size:12.5px;margin-bottom:0;">
+                  ხაზობრივი / ოპერაციული პოზიციები
+                  <span class="tip-wrap"><span class="tip-icon">?</span><span class="tip-box" style="left:0;transform:none;">პოზიციები, რომელთა ძირითადი პასუხისმგებლობაა კომპანიის ძირითადი საქმიანობის ფარგლებში პროდუქტის ან მომსახურების უშუალო მიწოდება, ოპერაციული პროცესების შესრულება და მომსახურების სტანდარტების დაცვა.</span></span>
+                </div>
+              </td>
+              <td class="pct" style="vertical-align:middle;">65%</td>
+              <td class="pct" style="vertical-align:middle;">35%</td>
+              <td class="na" style="vertical-align:middle;">არ გამოიყენება</td>
+            </tr>
+            <tr data-postype="office" onclick="selectPos('office', this)">
+              <td class="radio-cell" style="vertical-align:middle;"><input type="radio" name="postype" value="office"></td>
+              <td style="text-align:left;padding-left:10px;vertical-align:middle;">
+                <div style="font-weight:bold;color:var(--navy);font-size:12.5px;margin-bottom:0;">
+                  ადმინისტრაციული და მხარდაჭერის პოზიციები
+                  <span class="tip-wrap"><span class="tip-icon">?</span><span class="tip-box" style="left:0;transform:none;">პოზიციები, რომელთა ძირითადი ფუნქციაა კომპანიის საქმიანობის მხარდაჭერა, ადმინისტრირება, კონტროლი, დაგეგმვა, ანალიზი.</span></span>
+                </div>
+              </td>
+              <td class="pct" style="vertical-align:middle;">50%</td>
+              <td class="pct" style="vertical-align:middle;">50%</td>
+              <td class="na" style="vertical-align:middle;">არ გამოიყენება</td>
+            </tr>
+            <tr data-postype="managerial-goals" onclick="selectPos('managerial-goals', this)">
+              <td class="radio-cell" style="vertical-align:middle;"><input type="radio" name="postype" value="managerial-goals"></td>
+              <td style="text-align:left;padding-left:10px;vertical-align:middle;">
+                <div style="font-weight:bold;color:var(--navy);font-size:12.5px;margin-bottom:0;">
+                  ხელმძღვანელი პოზიციები – გამოსაცდელი ვადის განმავლობაში განსაზღვრული სამუშაო მიზნების არსებობის შემთხვევაში
+                  <span class="tip-wrap"><span class="tip-icon">?</span><span class="tip-box" style="left:0;transform:none;">პოზიციები, რომლებიც პასუხისმგებელნი არიან ადამიანების, პროცესების, პროექტების, რესურსების, ფუნქციური მიმართულების, ხარისხის სისტემების ან ბიზნეს შედეგების მართვაზე და რომელთათვისაც გამოსაცდელი ვადის განმავლობაში განსაზღვრულია სამუშაო მიზნები და შედეგები.</span></span>
+                </div>
+              </td>
+              <td class="pct" style="vertical-align:middle;">30%</td>
+              <td class="pct" style="vertical-align:middle;">30%</td>
+              <td class="pct" style="vertical-align:middle;">40%</td>
+            </tr>
+            <tr data-postype="managerial-no-goals" onclick="selectPos('managerial-no-goals', this)">
+              <td class="radio-cell" style="vertical-align:middle;"><input type="radio" name="postype" value="managerial-no-goals"></td>
+              <td style="text-align:left;padding-left:10px;vertical-align:middle;">
+                <div style="font-weight:bold;color:var(--navy);font-size:12.5px;margin-bottom:0;">
+                  ხელმძღვანელი პოზიციები – სამუშაო მიზნებისა და შედეგების არარსებობის შემთხვევაში
+                  <span class="tip-wrap"><span class="tip-icon">?</span><span class="tip-box" style="left:0;transform:none;">პოზიციები, რომლებიც პასუხისმგებელნი არიან ადამიანების, პროცესების, პროექტების, რესურსების, ფუნქციური მიმართულების, ხარისხის სისტემების ან ბიზნეს შედეგების მართვაზე, თუმცა გამოსაცდელი ვადის განმავლობაში მათთვის სამუშაო მიზნები და შედეგები განსაზღვრული არ არის.</span></span>
+                </div>
+              </td>
+              <td class="pct" style="vertical-align:middle;">50%</td>
+              <td class="pct" style="vertical-align:middle;">50%</td>
+              <td class="na" style="vertical-align:middle;">არ გამოიყენება</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SECTION 3: SCORE GUIDE -->
+    <div class="section form-content" style="display:none;">
+      <div class="section-title">
+        <span class="sec-num">3</span>
+        ქულების გზამკვლევი — შეფასების სკალა (1-დან 5-მდე)
+      </div>
+      <div class="section-body">
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px;">
+          <div style="background:var(--red-light);border:1px solid #f0a090;border-radius:var(--radius);padding:8px 10px;text-align:center;">
+            <div style="background:var(--red);color:var(--white);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;margin:0 auto 5px;" class="tip-wrap">1<span class="tip-box" style="left:0;transform:none;width:220px;">ქულა 1 — კრიტიკული შეუსრულებლობა. HR-ის ესკალაცია სავალდებულოა.</span></div>
+                        <div style="font-size:11px;color:var(--text-muted);line-height:1.4;">ვერ ასრულებს სამუშაო ფუნქციებს</div>
+          </div>
+          <div style="background:var(--amber-light);border:1px solid #f0c080;border-radius:var(--radius);padding:8px 10px;text-align:center;">
+            <div style="background:var(--amber);color:var(--white);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;margin:0 auto 5px;">2</div>
+                        <div style="font-size:11px;color:var(--text-muted);line-height:1.4;">ნაწილობრივ ასრულებს სამუშაო ფუნქციებს და საჭიროებს მუდმივ მხარდაჭერას</div>
+          </div>
+          <div style="background:var(--teal-light);border:1px solid var(--teal);border-radius:var(--radius);padding:8px 10px;text-align:center;">
+            <div style="background:var(--steel);color:var(--white);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;margin:0 auto 5px;" class="tip-wrap">3<span class="tip-box" style="left:0;transform:none;width:220px;">ქულა 3 — მინიმალური ზღვარი გადასასვლელად (Pass). ყველა ბლოკი ≥ 3.0 სავალდებულოა.</span></div>
+                        <div style="font-size:11px;color:var(--text-muted);line-height:1.4;">სამუშაო ფუნქციებს ასრულებს მოლოდინების შესაბამისად</div>
+          </div>
+          <div style="background:var(--green-light);border:1px solid #a8d5b5;border-radius:var(--radius);padding:8px 10px;text-align:center;">
+            <div style="background:var(--green);color:var(--white);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;margin:0 auto 5px;">4</div>
+                        <div style="font-size:11px;color:var(--text-muted);line-height:1.4;">სამუშაო ფუნქციებს ეფექტურად ასრულებს და ხშირად აჭარბებს მოლოდინებს</div>
+          </div>
+          <div style="background:#e8f5ee;border:1px solid #7bc49a;border-radius:var(--radius);padding:8px 10px;text-align:center;">
+            <div style="background:#1a5c3a;color:var(--white);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;margin:0 auto 5px;">5</div>
+                        <div style="font-size:11px;color:var(--text-muted);line-height:1.4;">სამუშაო ფუნქციებს გამორჩეულად ასრულებს და სხვებისთვის მაგალითს წარმოადგენს</div>
+          </div>
+        </div>
+        <div style="background:var(--red-light);border:1px solid #f0a090;border-radius:var(--radius);padding:8px 14px;font-size:12px;color:var(--red);font-style:italic;">
+          ⚠ ყველა შეფასების ქულა საჭიროებს სავალდებულო კომენტარს კონკრეტული მაგალითის მითითებით.
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: BLOCK A -->
+    <div class="section form-content" style="display:none;">
+      <div class="section-title">
+        <span class="sec-num">4</span>
+        ბლოკი ა — ოპერაციული ეფექტიანობის შეფასება (1-დან 5-მდე)
+      </div>
+      <div class="section-body">
+
+        <!-- 3.1 -->
+        <div class="eval-block" id="block-3-1">
+          <div class="eval-block-header">
+            <div class="eval-block-num">3.1</div>
+            <div>
+              <div class="eval-block-title">სამუშაო ფუნქციებისა და ოპერაციული ამოცანების შესრულება</div>
+              <div class="eval-block-desc">
+                რამდენად ეფექტურად ასრულებს დასაქმებული პოზიციისთვის განსაზღვრულ ძირითად სამუშაო ფუნქციებს, იცავს ტექნიკურ სტანდარტებს და ახორციელებს სამუშაო პროცესებს დადგენილი ოპერაციული მოთხოვნების შესაბამისად?
+                <span class="orient-label">შეფასების ორიენტირი:</span> შეფასებისას გაითვალისწინეთ შესრულებული სამუშაოს შედეგები, ხარისხი, ფუნქციების შესრულების სიზუსტე, დაშვებული ხარვეზების სიხშირე და შეფასების პერიოდში გამოვლენილი პროგრესი.
+              </div>
+            </div>
+          </div>
+          <div class="eval-block-body">
+            <div class="score-row">
+              <span class="score-label">ქულა 1-დან 5-მდე:</span>
+              <button class="score-btn" data-field="a1" data-val="1" onclick="setScore('a1',1,this)">1</button>
+              <button class="score-btn" data-field="a1" data-val="2" onclick="setScore('a1',2,this)">2</button>
+              <button class="score-btn" data-field="a1" data-val="3" onclick="setScore('a1',3,this)">3</button>
+              <button class="score-btn" data-field="a1" data-val="4" onclick="setScore('a1',4,this)">4</button>
+              <button class="score-btn" data-field="a1" data-val="5" onclick="setScore('a1',5,this)">5</button>
+            </div>
+            <div class="comment-label">სავალდებულო კომენტარი <span style="color:var(--red)">*</span></div>
+            <div class="comment-hint">მიუხედავად მინიჭებული ქულისა, თითოეული შეფასება უნდა იყოს დასაბუთებული კონკრეტული მაგალითით. კონკრეტული სიტუაცია, ქმედება ან ფაქტი (მიუთითეთ თარიღი, ადგილი და კონტექსტი):</div>
+            <textarea id="comment-a1" class="req-comment" data-score="a1" placeholder="" oninput="onCommentInput('a1')"></textarea>
+          </div>
+        </div>
+
+        <!-- 3.2 -->
+        <div class="eval-block" id="block-3-2">
+          <div class="eval-block-header">
+            <div class="eval-block-num">3.2</div>
+            <div>
+              <div class="eval-block-title">სამუშაო დროის ორგანიზება და ამოცანების პრიორიტეტიზაცია</div>
+              <div class="eval-block-desc">
+                რამდენად ეფექტურად მართავს დასაქმებული სამუშაო დროს, ასრულებს დავალებებს დადგენილ ვადებში და სწორად განსაზღვრავს სამუშაო პრიორიტეტებს?
+                <span class="orient-label">შეფასების ორიენტირი:</span> ვადების დარღვევა, დაგვიანებები, სამუშაო პროცესის კოორდინაცია და პრიორიტეტების მართვა.
+              </div>
+            </div>
+          </div>
+          <div class="eval-block-body">
+            <div class="score-row">
+              <span class="score-label">ქულა 1-დან 5-მდე:</span>
+              <button class="score-btn" data-field="a2" data-val="1" onclick="setScore('a2',1,this)">1</button>
+              <button class="score-btn" data-field="a2" data-val="2" onclick="setScore('a2',2,this)">2</button>
+              <button class="score-btn" data-field="a2" data-val="3" onclick="setScore('a2',3,this)">3</button>
+              <button class="score-btn" data-field="a2" data-val="4" onclick="setScore('a2',4,this)">4</button>
+              <button class="score-btn" data-field="a2" data-val="5" onclick="setScore('a2',5,this)">5</button>
+            </div>
+            <div class="comment-label">სავალდებულო კომენტარი <span style="color:var(--red)">*</span></div>
+            <div class="comment-hint">მიუხედავად მინიჭებული ქულისა, თითოეული შეფასება უნდა იყოს დასაბუთებული კონკრეტული მაგალითით. კონკრეტული სიტუაცია, ქმედება ან ფაქტი (მიუთითეთ თარიღი, ადგილი და კონტექსტი):</div>
+            <textarea id="comment-a2" class="req-comment" data-score="a2" placeholder="" oninput="onCommentInput('a2')"></textarea>
+          </div>
+        </div>
+
+        <!-- 3.3 -->
+        <div class="eval-block" id="block-3-3">
+          <div class="eval-block-header">
+            <div class="eval-block-num">3.3</div>
+            <div>
+              <div class="eval-block-title">სტანდარტების, წესებისა და კომპანიის პოლიტიკების დაცვა</div>
+              <div class="eval-block-desc">
+                რამდენად ზუსტად იცავს კომპანიის შინაგანაწესს, შრომის სტანდარტებს, ჰიგიენისა და უსაფრთხოების მოთხოვნებს?
+                <span class="orient-label">შეფასების ორიენტირი:</span> შეფასებისას გაითვალისწინეთ დასაქმებულისთვის განსაზღვრული მოთხოვნების, ინსტრუქციებისა და პროცედურების დაცვა, ჰიგიენისა და უსაფრთხოების მოთხოვნებთან შესაბამისობა და შეფასების პერიოდში გამოვლენილი დარღვევების ან შეუსაბამობების არსებობა (მაგ.: პროცედურის დარღვევა, უსაფრთხოების მოთხოვნის უგულებელყოფა, სავალდებულო ინსტრუქციის შეუსრულებლობა და სხვა მსგავსი შემთხვევები).
+              </div>
+            </div>
+          </div>
+          <div class="eval-block-body">
+            <div class="score-row">
+              <span class="score-label">ქულა 1-დან 5-მდე:</span>
+              <button class="score-btn" data-field="a3" data-val="1" onclick="setScore('a3',1,this)">1</button>
+              <button class="score-btn" data-field="a3" data-val="2" onclick="setScore('a3',2,this)">2</button>
+              <button class="score-btn" data-field="a3" data-val="3" onclick="setScore('a3',3,this)">3</button>
+              <button class="score-btn" data-field="a3" data-val="4" onclick="setScore('a3',4,this)">4</button>
+              <button class="score-btn" data-field="a3" data-val="5" onclick="setScore('a3',5,this)">5</button>
+            </div>
+            <div class="comment-label">სავალდებულო კომენტარი <span style="color:var(--red)">*</span></div>
+            <div class="comment-hint">მიუხედავად მინიჭებული ქულისა, თითოეული შეფასება უნდა იყოს დასაბუთებული კონკრეტული მაგალითით. კონკრეტული სიტუაცია, ქმედება ან ფაქტი (მიუთითეთ თარიღი, ადგილი და კონტექსტი):</div>
+            <textarea id="comment-a3" class="req-comment" data-score="a3" placeholder="" oninput="onCommentInput('a3')"></textarea>
+          </div>
+        </div>
+
+        <!-- 3.4 DYNAMIC -->
+        <!-- 3.4a: მომსახურების ხარისხი -->
+        <div class="eval-block" id="block-3-4a" style="border-top:3px solid var(--teal);">
+          <div class="eval-block-header" style="background:var(--teal-light);">
+            <div class="eval-block-num" style="background:var(--teal);">3.4</div>
+            <div style="flex:1;">
+              <div class="eval-block-title">მომსახურების ხარისხი</div>
+              <div style="font-size:11.5px;color:var(--amber);font-style:italic;font-weight:bold;margin-top:2px;">*შენიშვნა: ივსება მხოლოდ იმ პოზიციებისთვის, რომლებიც უშუალოდ არიან ჩართული სტუმრის ან მომხმარებლის მომსახურების პროცესში.</div>
+              <div class="eval-block-desc">
+                რამდენად ხარისხიანად და დროულად უზრუნველყოფს დასაქმებული სტუმრის ან მომხმარებლის მომსახურებას და რამდენად აკმაყოფილებს მომსახურების პროცესთან დაკავშირებულ მოლოდინებს?
+                <span class="orient-label">შეფასების ორიენტირი:</span> შეფასებისას გაითვალისწინეთ მომსახურების ხარისხი, სტუმრების ან მომხმარებლების უკუკავშირი, მომსახურების სტანდარტებთან შესაბამისობა, მოთხოვნებზე რეაგირების დროულობა და პრობლემური სიტუაციების მართვის შედეგები.
+              </div>
+            </div>
+            <div style="flex-shrink:0;">
+              <label style="font-size:11.5px;color:var(--navy);font-weight:bold;display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="chk-3-4a" onchange="toggle34a()" style="width:16px;height:16px;accent-color:var(--teal);"> ვავსებ ამ კრიტერიუმს
+              </label>
+            </div>
+          </div>
+          <div id="body-3-4a" style="display:none;">
+            <div class="eval-block-body">
+              <div class="score-row">
+                <span class="score-label">ქულა 1-დან 5-მდე:</span>
+                <button class="score-btn" data-field="a4a" data-val="1" onclick="setScore('a4a',1,this)">1</button>
+                <button class="score-btn" data-field="a4a" data-val="2" onclick="setScore('a4a',2,this)">2</button>
+                <button class="score-btn" data-field="a4a" data-val="3" onclick="setScore('a4a',3,this)">3</button>
+                <button class="score-btn" data-field="a4a" data-val="4" onclick="setScore('a4a',4,this)">4</button>
+                <button class="score-btn" data-field="a4a" data-val="5" onclick="setScore('a4a',5,this)">5</button>
+              </div>
+              <div class="comment-label">სავალდებულო კომენტარი <span style="color:var(--red)">*</span></div>
+              <div class="comment-hint">მიუხედავად მინიჭებული ქულისა, თითოეული შეფასება უნდა იყოს დასაბუთებული კონკრეტული მაგალითით. კონკრეტული სიტუაცია, ქმედება ან ფაქტი (მიუთითეთ თარიღი, ადგილი და კონტექსტი):</div>
+              <textarea id="comment-a4a" class="req-comment" data-score="a4a" placeholder="" oninput="onCommentInput('a4a')"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.4b: პროცესებთან და მოთხოვნებთან თანამშრომლობა -->
+        <div class="eval-block" id="block-3-4b">
+          <div class="eval-block-header" style="background:var(--gray-100);">
+            <div class="eval-block-num">3.4</div>
+            <div style="flex:1;">
+              <div class="eval-block-title">პროცესებთან და მოთხოვნებთან თანამშრომლობა</div>
+              <div style="font-size:11.5px;color:var(--amber);font-style:italic;font-weight:bold;margin-top:2px;">*შენიშვნა: ივსება მხოლოდ იმ პოზიციებისთვის, რომლებიც უშუალოდ არ არიან ჩართული სტუმრის ან მომხმარებლის მომსახურების პროცესში.</div>
+              <div class="eval-block-desc">
+                რამდენად დროულად და ეფექტურად პასუხობს დასაქმებული სამუშაო პროცესში წარმოშობილ მოთხოვნებს, ცვლილებებსა და დამატებით საჭიროებებს?
+                <span class="orient-label">შეფასების ორიენტირი:</span> შეფასებისას გაითვალისწინეთ მოთხოვნებზე რეაგირების სისწრაფე, მოქნილობა, დამატებითი საჭიროებების გათვალისწინება და სამუშაო პროცესის უწყვეტობის მხარდაჭერა.
+              </div>
+            </div>
+            <div style="flex-shrink:0;">
+              <label style="font-size:11.5px;color:var(--navy);font-weight:bold;display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="chk-3-4b" onchange="toggle34b()" style="width:16px;height:16px;accent-color:var(--teal);"> ვავსებ ამ კრიტერიუმს
+              </label>
+            </div>
+          </div>
+          <div id="body-3-4b" style="display:none;">
+            <div class="eval-block-body">
+              <div class="score-row">
+                <span class="score-label">ქულა 1-დან 5-მდე:</span>
+                <button class="score-btn" data-field="a4b" data-val="1" onclick="setScore('a4b',1,this)">1</button>
+                <button class="score-btn" data-field="a4b" data-val="2" onclick="setScore('a4b',2,this)">2</button>
+                <button class="score-btn" data-field="a4b" data-val="3" onclick="setScore('a4b',3,this)">3</button>
+                <button class="score-btn" data-field="a4b" data-val="4" onclick="setScore('a4b',4,this)">4</button>
+                <button class="score-btn" data-field="a4b" data-val="5" onclick="setScore('a4b',5,this)">5</button>
+              </div>
+              <div class="comment-label">სავალდებულო კომენტარი <span style="color:var(--red)">*</span></div>
+              <div class="comment-hint">მიუხედავად მინიჭებული ქულისა, თითოეული შეფასება უნდა იყოს დასაბუთებული კონკრეტული მაგალითით. კონკრეტული სიტუაცია, ქმედება ან ფაქტი (მიუთითეთ თარიღი, ადგილი და კონტექსტი):</div>
+              <textarea id="comment-a4b" class="req-comment" data-score="a4b" placeholder="" oninput="onCommentInput('a4b')"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="score-summary" style="margin-top:14px;">
+          <table>
+            <thead><tr>
+              <th>ბლოკი ა — შეფასების შედეგი</th>
+              <th>საშუალო ქულა</th>
+              <th>წონა</th>
+              <th>შეწონილი</th>
+            </tr></thead>
+            <tbody><tr class="final-row">
+              <td>ოპერაციული ეფექტიანობა</td>
+              <td class="score-val" id="avg-a-inline">—</td>
+              <td class="score-pct" id="pct-a-inline">—</td>
+              <td class="score-val" id="weighted-a-inline">—</td>
+            </tr></tbody>
+          </table>
+        </div>
+        <div id="req-34-msg" style="display:none;font-size:12px;color:var(--red);font-style:italic;padding:6px 0 4px 4px;">⚠ 3.4 კრიტერიუმიდან მინიმუმ ერთის შევსება სავალდებულოა.</div>
+
+      </div>
+    </div>
+
+    <!-- SECTION 5: BLOCK B -->
+    <div class="section form-content" style="display:none;">
+      <div class="section-title">
+        <span class="sec-num">5</span>
+        ბლოკი ბ — ქცევის და კომპეტენციების შეფასება (1-დან 5-მდე)
+      </div>
+      <div class="section-body">
+
+        <!-- 4.1 -->
+        <div class="eval-block">
+          <div class="eval-block-header">
+            <div class="eval-block-num">4.1</div>
+            <div>
+              <div class="eval-block-title">პროფესიული კომუნიკაცია და ქცევა სამუშაო გარემოში</div>
+              <div class="eval-block-desc">
+                რამდენად პროფესიულად და ეთიკურად წარმართავს დასაქმებული კომუნიკაციას სამუშაო გარემოში? რამდენად იცავს პროფესიული ურთიერთობის სტანდარტებს და რამდენად სწორად მართავს სამუშაო კომუნიკაციას?
+                <span class="orient-label">შეფასების ორიენტირი:</span> გაითვალისწინეთ კომუნიკაციის ტონი და ფორმა, ინფორმაციის გადაცემის სიზუსტე, პროფესიული ეთიკის დაცვა, კონფლიქტურ სიტუაციებში ქცევა და სამუშაო ურთიერთობების მართვის ხარისხი.
+              </div>
+            </div>
+          </div>
+          <div class="eval-block-body">
+            <div class="score-row">
+              <span class="score-label">ქულა 1-დან 5-მდე:</span>
+              <button class="score-btn" data-field="b1" data-val="1" onclick="setScore('b1',1,this)">1</button>
+              <button class="score-btn" data-field="b1" data-val="2" onclick="setScore('b1',2,this)">2</button>
+              <button class="score-btn" data-field="b1" data-val="3" onclick="setScore('b1',3,this)">3</button>
+              <button class="score-btn" data-field="b1" data-val="4" onclick="setScore('b1',4,this)">4</button>
+              <button class="score-btn" data-field="b1" data-val="5" onclick="setScore('b1',5,this)">5</button>
+            </div>
+            <div class="comment-label">სავალდებულო კომენტარი <span style="color:var(--red)">*</span></div>
+            <div class="comment-hint">მიუხედავად მინიჭებული ქულისა, თითოეული შეფასება უნდა იყოს დასაბუთებული კონკრეტული მაგალითით. კონკრეტული სიტუაცია, ქმედება ან ფაქტი (მიუთითეთ თარიღი, ადგილი და კონტექსტი):</div>
+            <textarea id="comment-b1" class="req-comment" data-score="b1" placeholder="" oninput="onCommentInput('b1')"></textarea>
+          </div>
+        </div>
+
+        <!-- 4.2 -->
+        <div class="eval-block">
+          <div class="eval-block-header">
+            <div class="eval-block-num">4.2</div>
+            <div>
+              <div class="eval-block-title">ადაპტაცია და სწავლის სისწრაფე</div>
+              <div class="eval-block-desc">
+                რამდენად სწრაფად და ეფექტურად ითვისებს დასაქმებული ახალ ცოდნას, სამუშაო წესებსა და მოთხოვნებს და რამდენად იყენებს მიღებულ გამოცდილებასა და უკუკავშირს საკუთარი მუშაობის გასაუმჯობესებლად?
+                <span class="orient-label">შეფასების ორიენტირი:</span> შეფასებისას გაითვალისწინეთ სწავლის ტემპი, დამოუკიდებლად მუშაობის უნარის განვითარება, უკუკავშირის გათვალისწინება და განვითარების პროგრესი.
+              </div>
+            </div>
+          </div>
+          <div class="eval-block-body">
+            <div class="score-row">
+              <span class="score-label">ქულა 1-დან 5-მდე:</span>
+              <button class="score-btn" data-field="b2" data-val="1" onclick="setScore('b2',1,this)">1</button>
+              <button class="score-btn" data-field="b2" data-val="2" onclick="setScore('b2',2,this)">2</button>
+              <button class="score-btn" data-field="b2" data-val="3" onclick="setScore('b2',3,this)">3</button>
+              <button class="score-btn" data-field="b2" data-val="4" onclick="setScore('b2',4,this)">4</button>
+              <button class="score-btn" data-field="b2" data-val="5" onclick="setScore('b2',5,this)">5</button>
+            </div>
+            <div class="comment-label">სავალდებულო კომენტარი <span style="color:var(--red)">*</span></div>
+            <div class="comment-hint">მიუხედავად მინიჭებული ქულისა, თითოეული შეფასება უნდა იყოს დასაბუთებული კონკრეტული მაგალითით. კონკრეტული სიტუაცია, ქმედება ან ფაქტი (მიუთითეთ თარიღი, ადგილი და კონტექსტი):</div>
+            <textarea id="comment-b2" class="req-comment" data-score="b2" placeholder="" oninput="onCommentInput('b2')"></textarea>
+          </div>
+        </div>
+
+        <!-- 4.3 -->
+        <div class="eval-block">
+          <div class="eval-block-header">
+            <div class="eval-block-num">4.3</div>
+            <div>
+              <div class="eval-block-title">გუნდური მუშაობა, კოლეგიალობა და გუნდის ინტეგრაცია</div>
+              <div class="eval-block-desc">
+                რამდენად ეფექტურად თანამშრომლობს დასაქმებული გუნდთან და რამდენად უწყობს ხელს საერთო მიზნების მიღწევასა და გუნდური მუშაობის წარმატებას?
+                <span class="orient-label">შეფასების ორიენტირი:</span> შეფასებისას გაითვალისწინეთ ინფორმაციის გაზიარების პრაქტიკა, კოლეგების მხარდაჭერის შემთხვევები, გუნდურ საქმიანობაში ჩართულობა და შეთანხმებული ვალდებულებების შესრულება.
+              </div>
+            </div>
+          </div>
+          <div class="eval-block-body">
+            <div class="score-row">
+              <span class="score-label">ქულა 1-დან 5-მდე:</span>
+              <button class="score-btn" data-field="b3" data-val="1" onclick="setScore('b3',1,this)">1</button>
+              <button class="score-btn" data-field="b3" data-val="2" onclick="setScore('b3',2,this)">2</button>
+              <button class="score-btn" data-field="b3" data-val="3" onclick="setScore('b3',3,this)">3</button>
+              <button class="score-btn" data-field="b3" data-val="4" onclick="setScore('b3',4,this)">4</button>
+              <button class="score-btn" data-field="b3" data-val="5" onclick="setScore('b3',5,this)">5</button>
+            </div>
+            <div class="comment-label">სავალდებულო კომენტარი <span style="color:var(--red)">*</span></div>
+            <div class="comment-hint">მიუხედავად მინიჭებული ქულისა, თითოეული შეფასება უნდა იყოს დასაბუთებული კონკრეტული მაგალითით. კონკრეტული სიტუაცია, ქმედება ან ფაქტი (მიუთითეთ თარიღი, ადგილი და კონტექსტი):</div>
+            <textarea id="comment-b3" class="req-comment" data-score="b3" placeholder="" oninput="onCommentInput('b3')"></textarea>
+          </div>
+        </div>
+
+        <!-- 4.4 -->
+        <div class="eval-block">
+          <div class="eval-block-header">
+            <div class="eval-block-num">4.4</div>
+            <div>
+              <div class="eval-block-title">პროაქტიული მიდგომა</div>
+              <div class="eval-block-desc">
+                რამდენად აქტიურად ავლენს დასაქმებული ინიციატივას და სთავაზობს გაუმჯობესების შესაძლებლობებს?
+                <span class="orient-label">შეფასების ორიენტირი:</span> შეფასებისას გაითვალისწინეთ თანამშრომლის მიერ შეთავაზებული იდეები, გამოვლენილი გაუმჯობესების შესაძლებლობები, პროცესების ოპტიმიზაციის ინიციატივები და პრობლემების წინასწარ იდენტიფიცირების შემთხვევები.
+              </div>
+            </div>
+          </div>
+          <div class="eval-block-body">
+            <div class="score-row">
+              <span class="score-label">ქულა 1-დან 5-მდე:</span>
+              <button class="score-btn" data-field="b4" data-val="1" onclick="setScore('b4',1,this)">1</button>
+              <button class="score-btn" data-field="b4" data-val="2" onclick="setScore('b4',2,this)">2</button>
+              <button class="score-btn" data-field="b4" data-val="3" onclick="setScore('b4',3,this)">3</button>
+              <button class="score-btn" data-field="b4" data-val="4" onclick="setScore('b4',4,this)">4</button>
+              <button class="score-btn" data-field="b4" data-val="5" onclick="setScore('b4',5,this)">5</button>
+            </div>
+            <div class="comment-label">სავალდებულო კომენტარი <span style="color:var(--red)">*</span></div>
+            <div class="comment-hint">მიუხედავად მინიჭებული ქულისა, თითოეული შეფასება უნდა იყოს დასაბუთებული კონკრეტული მაგალითით. კონკრეტული სიტუაცია, ქმედება ან ფაქტი (მიუთითეთ თარიღი, ადგილი და კონტექსტი):</div>
+            <textarea id="comment-b4" class="req-comment" data-score="b4" placeholder="" oninput="onCommentInput('b4')"></textarea>
+          </div>
+        </div>
+
+        <div class="score-summary" style="margin-top:14px;">
+          <table>
+            <thead><tr>
+              <th>ბლოკი ბ — შეფასების შედეგი</th>
+              <th>საშუალო ქულა</th>
+              <th>წონა</th>
+              <th>შეწონილი</th>
+            </tr></thead>
+            <tbody><tr class="final-row">
+              <td>ქცევა და კომპეტენციები</td>
+              <td class="score-val" id="avg-b-inline">—</td>
+              <td class="score-pct" id="pct-b-inline">—</td>
+              <td class="score-val" id="weighted-b-inline">—</td>
+            </tr></tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SECTION 5: BLOCK G (hidden by default) -->
+    <div class="section" id="block-g-section" style="display:none;">
+      <div class="section-title">
+        <span class="sec-num">6</span>
+        ბლოკი გ — სამუშაო მიზნებისა და შედეგების შეფასება
+      </div>
+      <div class="section-body">
+        <div class="instr-box" style="margin-bottom:16px;">
+          თუ სამუშაო მიზნის განსაზღვრის ეტაპზე მონიშნულია (ფორმა 1, დანართი 1), რომ მიზანი ექვემდებარება მხოლოდ 5-თვიან შეფასებას, აღნიშნული მიზანი 3-თვიანი შეფასების ეტაპზე არ ფასდება და არ მონაწილეობს საშუალო ქულის გამოთვლაში, სტატუსში კი მითითებული უნდა იქნას — „საბოლოო შეფასებას საჭიროებს".<br>
+          5-თვიანი შეფასების ეტაპზე ყველა სამუშაო მიზანი სავალდებულოდ უნდა შეფასდეს.
+        </div>
+
+        <div id="goals-container">
+          <div class="goal-block" id="goal-block-1">
+            <div class="goal-block-header">
+              <span class="goal-num">1</span>
+              <input type="text" class="goal-title-input req-goal-title" id="goal-1-title" placeholder="მიზანი 1 — მიუთითეთ მიზნის დასახელება *" oninput="calcGoalAvg()">
+            </div>
+            <div class="goal-block-body">
+              <div style="font-size:12px;font-weight:bold;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:8px;">სტატუსი:</div>
+              <div class="status-row">
+                <button class="status-btn" onclick="setStatus('g1','not-started',this)">არ დაწყებულა<span class="tip-wrap"><span class="tip-icon">?</span><span class="tip-box" style="width:240px;">აქტივობა, ამოცანა ან მიზანი არ დაწყებულა.</span></span></button>
+                <button class="status-btn" onclick="setStatus('g1','partial',this)">ნაწილობრივ შესრულდა<span class="tip-wrap"><span class="tip-icon">?</span><span class="tip-box" style="width:240px;">აქტივობის ან მიზნის გარკვეული ნაწილი უკვე შესრულებულია და შესაძლებელია შუალედური შედეგის შეფასება, თუმცა საბოლოო შედეგი სრულად მიღწეული არ არის.</span></span></button>
+                <button class="status-btn" onclick="setStatus('g1','done',this)">შესრულდა<span class="tip-wrap"><span class="tip-icon">?</span><span class="tip-box" style="width:240px;">აქტივობა ან მიზანი სრულად შესრულებულია შეთანხმებული მოთხოვნების შესაბამისად.</span></span></button>
+                <button class="status-btn" onclick="setStatus('g1','exceeded',this)">გადააჭარბა მოლოდინებს<span class="tip-wrap"><span class="tip-icon">?</span><span class="tip-box" style="width:240px;">აქტივობა ან მიზანი შესრულებულია შეთანხმებულ მოთხოვნებზე უკეთესი შედეგით, მოცულობით, ხარისხით ან ვადაზე ადრე.</span></span></button>
+                <button class="status-btn needs-final" onclick="setStatus('g1','needs-final',this)">საბოლოო შეფასებას საჭიროებს<span class="tip-wrap"><span class="tip-icon">?</span><span class="tip-box" style="width:240px;">აქტივობის ან მიზნის შესრულების შესახებ საბოლოო დასკვნის გაკეთება მოცემულ ეტაპზე შეუძლებელია და შეფასება გადაიტანება საბოლოო (5-თვიან) შეფასებაზე.</span></span></button>
+              </div>
+              <div class="score-row" style="margin-bottom:10px;">
+                <span class="score-label">ქულა 1-დან 5-მდე:</span>
+                <button class="score-btn" data-field="g1" data-val="1" onclick="setScore('g1',1,this)">1</button>
+                <button class="score-btn" data-field="g1" data-val="2" onclick="setScore('g1',2,this)">2</button>
+                <button class="score-btn" data-field="g1" data-val="3" onclick="setScore('g1',3,this)">3</button>
+                <button class="score-btn" data-field="g1" data-val="4" onclick="setScore('g1',4,this)">4</button>
+                <button class="score-btn" data-field="g1" data-val="5" onclick="setScore('g1',5,this)">5</button>
+              </div>
+              <div class="comment-label">სავალდებულო კომენტარი <span style="color:var(--red)">*</span></div>
+              <div class="comment-hint">კონკრეტული სიტუაცია, ქმედება ან ფაქტი (მიუთითეთ თარიღი, ადგილი და კონტექსტი):</div>
+              <textarea id="comment-g1" class="goal-comment" data-goal="g1" placeholder="" oninput="calcGoalAvg()"></textarea>
+            </div>
+          </div>
+        </div><!-- /goals-container -->
+        <div style="margin-top:12px;">
+          <button id="btn-add-goal" onclick="addGoal()" class="btn btn-outline" style="font-size:13px;padding:8px 20px;">
+            + მიზნის დამატება
+          </button>
+        </div>
+
+        <div class="score-summary" style="margin-top:16px;">
+          <table>
+            <thead>
+              <tr>
+                <th>ბლოკი გ — შეფასების შედეგი</th>
+                <th>ჩათვლილი მიზნები</th>
+                <th>საშუალო ქულა</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="final-row">
+                <td>სამუშაო მიზნების საშუალო ქულა</td>
+                <td class="score-val" id="counted-goals">—</td>
+                <td class="score-val" id="goal-avg-final" style="color:var(--teal);font-size:22px;">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="score-g-display" style="display:none;">—</div>
+      </div>
+    </div>
+
+    <!-- SECTION 6: OPEN EVALUATION -->
+    <div class="section form-content" id="section-open" style="display:none;">
+      <div class="section-title">
+        <span class="sec-num" id="sec-num-open">5</span>
+        ხელმძღვანელის ღია შეფასება
+      </div>
+      <div class="section-body">
+        <div class="open-question">
+          <label>5.1 &nbsp;რა არის დასაქმებულის ყველაზე ძლიერი მხარეები? <span class="req">*</span><br><span style="font-weight:normal;font-size:12px;color:var(--text-muted);">კონკრეტული მაგალითები, სიტუაციები და მიღწეული შედეგები — მინიმუმ 3 წინადადება.</span></label>
+          <textarea id="open-a" class="req-field" placeholder="" rows="4"></textarea>
+        </div>
+        <div class="open-question">
+          <label>5.2 &nbsp;რომელ სფეროებში სჭირდება დასაქმებულს ყველაზე მეტად განვითარება ან გაუმჯობესება შეფასების პერიოდში? <span class="req">*</span><br><span style="font-weight:normal;font-size:12px;color:var(--text-muted);">კონკრეტული სიტუაციები, განვითარების საჭიროებები და გაუმჯობესების შესაძლებლობები — მინიმუმ 3 წინადადება.</span></label>
+          <textarea id="open-b" class="req-field" placeholder="" rows="4"></textarea>
+        </div>
+        <div class="open-question">
+          <label>5.3 &nbsp;რა ტიპის მხარდაჭერა, ტრენინგი ან დამატებითი რესურსი დაეხმარება დასაქმებულს სამუშაო შედეგების გაუმჯობესებაში? <span class="req">*</span><br><span style="font-weight:normal;font-size:12px;color:var(--text-muted);">ტრენინგის, ინსტრუქციის ან დამატებითი მხარდაჭერის საჭიროება — კონკრეტული აღწერა.</span></label>
+          <textarea id="open-c" class="req-field" placeholder="" rows="4"></textarea>
+        </div>
+        <div class="open-question">
+          <label>5.4 &nbsp;დამატებითი კომენტარი ან ინფორმაცია, რომლის ცოდნაც მნიშვნელოვანია HR დეპარტამენტისთვის <span style="font-weight:normal;color:var(--text-muted);">(სურვილისამებრ)</span>:</label>
+          <textarea id="open-d" placeholder="" rows="3"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 7: WEIGHTED SCORE -->
+    <div class="section form-content" style="display:none;">
+      <div class="section-title">
+        <span class="sec-num" id="sec-num-score">6</span>
+        შეწონილი ქულა და საბოლოო რეკომენდაცია
+      </div>
+      <div class="section-body">
+        <div class="score-summary" style="margin-bottom:16px;">
+          <table>
+            <thead>
+              <tr>
+                <th>კომპონენტი</th>
+                <th>საშუალო ქულა</th>
+                <th>წონა</th>
+                <th>შეწონილი</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ბლოკი ა — ოპერაციული ეფექტიანობა</td>
+                <td class="score-val" id="avg-a">—</td>
+                <td class="score-pct" id="pct-a">—</td>
+                <td class="score-val" id="weighted-a">—</td>
+              </tr>
+              <tr>
+                <td>ბლოკი ბ — ქცევა და კომპეტენციები</td>
+                <td class="score-val" id="avg-b">—</td>
+                <td class="score-pct" id="pct-b">—</td>
+                <td class="score-val" id="weighted-b">—</td>
+              </tr>
+              <tr id="g-summary-row" style="display:none;">
+                <td>ბლოკი გ — სამუშაო მიზნები</td>
+                <td class="score-val" id="avg-g-sum">—</td>
+                <td class="score-pct" id="pct-g">—</td>
+                <td class="score-val" id="weighted-g">—</td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr class="final-row">
+                <td style="font-weight:bold;font-size:14px;">საბოლოო შეწონილი ქულა</td>
+                <td colspan="2" class="score-calc" id="score-formula" style="font-size:11px;color:rgba(255,255,255,0.6);">—</td>
+                <td class="score-val" id="final-score" style="font-size:24px;color:var(--teal);">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="auto-result" id="auto-result">
+          <div class="final-score-big" id="result-score">—</div>
+          <div class="rec-text">
+            <div id="result-text" style="margin-bottom:4px;">შეავსეთ ყველა ბლოკი ავტომატური შედეგისთვის.</div>
+            <span class="rec-badge pending" id="result-badge">გამოთვლა მიმდინარეობს...</span>
+            <div id="result-note" style="margin-top:8px;font-size:12.5px;color:rgba(255,255,255,0.85);line-height:1.55;"></div>
+          </div>
+        </div>
+
+        <div class="open-question">
+          <label>ხელმძღვანელის საბოლოო დასაბუთება <span class="req">*</span></label>
+          <textarea id="rec-justification" class="req-field" placeholder="" rows="4"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 8: SIGNATURE -->
+    <div class="section form-content" style="display:none;">
+      <div class="section-title">
+        <span class="sec-num" id="sec-num-sig">7</span>
+        ხელმძღვანელის დადასტურება და ხელმოწერა
+      </div>
+      <div class="section-body">
+
+        <!-- MANAGER CONFIRMATIONS -->
+        <div style="background:var(--gray-100);border:1px solid var(--border);border-left:4px solid var(--navy-mid);border-radius:var(--radius);padding:16px 18px;margin-bottom:18px;">
+          <div style="font-size:13px;font-weight:bold;color:var(--navy);margin-bottom:12px;border-bottom:1px solid var(--border);padding-bottom:8px;">ხელმძღვანელის სავალდებულო დადასტურება:</div>
+          <label style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;cursor:pointer;">
+            <input type="checkbox" id="conf-mgr-1" class="req-check" style="margin-top:2px;width:16px;height:16px;flex-shrink:0;accent-color:var(--navy);">
+            <span style="font-size:13px;line-height:1.55;">ვადასტურებ, რომ შეფასება განხორციელდა კონკრეტულ ფაქტებზე, მაგალითებზე და სამუშაო პროცესში დაფიქსირებულ გარემოებებზე დაყრდნობით.</span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;cursor:pointer;">
+            <input type="checkbox" id="conf-mgr-2" class="req-check" style="margin-top:2px;width:16px;height:16px;flex-shrink:0;accent-color:var(--navy);">
+            <span style="font-size:13px;line-height:1.55;">ვადასტურებ, რომ დასაქმებულის თვითშეფასების ფორმა (ფორმა 3) განხილულია შეფასების პროცესის ფარგლებში.</span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
+            <input type="checkbox" id="conf-mgr-3" class="req-check" style="margin-top:2px;width:16px;height:16px;flex-shrink:0;accent-color:var(--navy);">
+            <span style="font-size:13px;line-height:1.55;">ჩემთვის ცნობილია, რომ HR დეპარტამენტს უფლება აქვს გადაამოწმოს შეფასებაში მითითებული ინფორმაცია და დამატებით მოითხოვოს შესაბამისი განმარტებები ან დოკუმენტაცია.</span>
+          </label>
+        </div>
+
+        <div class="sig-grid">
+          <div class="sig-box">
+            <div class="sig-box-title">ხელმძღვანელი — ხელმოწერა</div>
+            <div class="field-group" style="margin-bottom:12px;">
+              <label class="field-label">სახელი და გვარი <span class="req">*</span></label>
+              <textarea class="field-input req-field" id="sig-manager-name" placeholder="" rows="2" style="background:var(--white);resize:vertical;min-height:52px;"></textarea>
+            </div>
+            <div class="field-group" style="margin-bottom:8px;">
+              <label class="field-label">ხელმოწერის თარიღი <span class="req">*</span></label>
+              <input type="text" class="field-input req-field" id="sig-date" placeholder="დ-თვ-წ" readonly style="background:var(--white);">
+            </div>
+            <div style="border:1.5px solid var(--border);border-radius:var(--radius);background:var(--white);height:52px;margin-top:14px;"></div>
+            <div class="sig-line-label" style="margin-top:4px;">ხელმოწერა</div>
+          </div>
+          <div class="sig-box">
+            <div class="sig-box-title">HR სპეციალისტი — ვიზირება</div>
+            <div class="field-group" style="margin-bottom:12px;">
+              <label class="field-label">სახელი და გვარი</label>
+              <textarea class="field-input" id="sig-hr-name" placeholder="" rows="2" style="background:var(--white);resize:vertical;min-height:52px;"></textarea>
+            </div>
+            <div class="field-group" style="margin-bottom:8px;">
+              <label class="field-label">ხელმოწერის თარიღი</label>
+              <input type="text" class="field-input" id="sig-hr-date" placeholder="დ-თვ-წ" readonly style="background:var(--white);">
+            </div>
+            <div style="border:1.5px solid var(--border);border-radius:var(--radius);background:var(--white);height:52px;margin-top:14px;"></div>
+            <div class="sig-line-label" style="margin-top:4px;">ხელმოწერა</div>
+          </div>
+        </div>
+
+        <!-- EMPLOYEE CONFIRMATION (optional for electronic) -->
+        <div style="border:1px solid var(--border);border-left:4px solid var(--steel);border-radius:var(--radius);padding:16px 18px;margin-top:16px;margin-bottom:16px;background:var(--gray-100);">
+          <div style="font-size:13px;font-weight:bold;color:var(--navy);margin-bottom:12px;border-bottom:1px solid var(--border);padding-bottom:8px;">
+            დასაქმებულის დადასტურება
+            <span style="font-size:11px;font-weight:normal;color:var(--text-muted);margin-left:8px;">(არასავალდებულო ელექტრონულად შევსებისთვის)</span>
+          </div>
+          <div style="font-size:12px;font-weight:bold;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:10px;">დასაქმებულის სავალდებულო დადასტურება:</div>
+          <label style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;cursor:pointer;">
+            <input type="checkbox" id="conf-emp-1" style="margin-top:2px;width:16px;height:16px;flex-shrink:0;accent-color:var(--steel);">
+            <span style="font-size:13px;line-height:1.55;">ვადასტურებ, გავეცანი შეფასების შედეგებს. ხელმოწერა არ ნიშნავს შეფასების შინაარსთან თანხმობას.</span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:10px;margin-bottom:16px;cursor:pointer;">
+            <input type="checkbox" id="conf-emp-2" style="margin-top:2px;width:16px;height:16px;flex-shrink:0;accent-color:var(--steel);">
+            <span style="font-size:13px;line-height:1.55;">ჩემთვის ცნობილია, რომ შეფასების შედეგი გამოიყენება გამოსაცდელი ვადის შეფასებისა და შესაბამისი გადაწყვეტილების მიღების პროცესში.</span>
+          </label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div>
+              <div style="font-size:11.5px;font-weight:bold;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px;">დასაქმებული — ხელმოწერა</div>
+              <div style="margin-bottom:8px;">
+                <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:3px;">სახელი და გვარი:</div>
+                <textarea class="field-input multi-line" id="emp-sig-name" rows="1" oninput="autoGrow(this)" placeholder=""></textarea>
+              </div>
+              <div style="margin-bottom:8px;">
+                <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:3px;">თარიღი:</div>
+                <input type="text" class="field-input" id="emp-sig-date" placeholder="დ-თვ-წ" readonly style="background:var(--white);">
+              </div>
+              <div style="border-top:1.5px solid var(--border);margin-top:16px;padding-top:4px;font-size:11px;color:var(--text-muted);">ხელმოწერა</div>
+            </div>
+            <div style="background:var(--white);border:1px dashed var(--border);border-radius:var(--radius);padding:14px;">
+              <div style="font-size:12px;font-weight:bold;color:var(--text-muted);margin-bottom:10px;">თუ დასაქმებული უარს ამბობს ხელმოწერაზე — HR ან ხელმძღვანელი ადასტურებს ამ ფაქტს:</div>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:4px;">ხელმოწერაზე უარის თქმის მიზეზი:</div>
+              <textarea id="emp-refusal-reason" rows="3" style="width:100%;border:1.5px solid var(--border);border-radius:var(--radius);padding:7px 10px;font-family:inherit;font-size:13px;color:var(--text);background:var(--gray-100);resize:vertical;" placeholder=""></textarea>
+              <div style="margin-top:10px;">
+                <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:3px;">დამდასტურებელი პირი (HR / ხელმძღვანელი):</div>
+                <textarea class="field-input multi-line" id="emp-refusal-confirmer" rows="1" oninput="autoGrow(this)" placeholder=""></textarea>
+              </div>
+              <div style="margin-top:8px;">
+                <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:3px;">თარიღი:</div>
+                <input type="text" class="field-input" id="emp-refusal-date" placeholder="დ-თვ-წ" readonly style="background:var(--white);">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="validation-summary" class="validation-msg">
+          <strong>⚠ ფორმა არ არის სრულყოფილად შევსებული:</strong>
+          <ul id="validation-list" style="margin-top:6px;padding-left:18px;line-height:1.8;"></ul>
+        </div>
+
+        <div class="action-bar">
+          <button class="btn btn-outline" onclick="validateForm()">✓ ვალიდაცია</button>
+          <button class="btn btn-primary" onclick="printForm()">🖨 ბეჭდვა / PDF</button>
+          <button class="btn btn-primary" onclick="sendToHR()" style="background:var(--green);">✉ გაგზავნა HR-ს</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /form-body -->
+
+
+</div><!-- /form-wrapper -->
+
+<script charset="utf-8">
+// --------------------
+// STATE
+// --------------------
+
+function autoGrow(el) {
+  el.style.height = 'auto';
+  el.style.height = el.scrollHeight + 'px';
+}
+var scores = {};
+var goalStatuses = {};
+var currentPos = null;
+var annexStage = null;
+
+var WEIGHTS = {
+  'operational':       { a: 0.65, b: 0.35, g: 0 },
+  'office':            { a: 0.50, b: 0.50, g: 0 },
+  'managerial-goals':  { a: 0.30, b: 0.30, g: 0.40 },
+  'managerial-no-goals': { a: 0.50, b: 0.50, g: 0 }
+};
+
+var BLOCK_A_FIELDS = ['a1', 'a2', 'a3'];
+var BLOCK_A4_FIELDS = ['a4a', 'a4b'];
+var BLOCK_B_FIELDS = ['b1', 'b2', 'b3', 'b4'];
+var GOAL_FIELDS = ['g1'];
+
+// --------------------
+// POSITION TYPE SELECTION
+// --------------------
+function selectPos(postype, row) {
+  currentPos = postype;
+  // Update radio
+  var radios = document.querySelectorAll('[name="postype"]');
+  radios.forEach(function(r) { r.checked = r.value === postype; });
+  // Update row highlights
+  var rows = document.querySelectorAll('#pos-table tbody tr');
+  rows.forEach(function(r) { r.classList.remove('selected-row'); });
+  row.classList.add('selected-row');
+  // Show all form sections
+  document.querySelectorAll('.form-content').forEach(function(s) { s.style.display = ''; });
+  // Show/hide block G and annex
+  var hasGoals = postype === 'managerial-goals';
+  document.getElementById('block-g-section').style.display = hasGoals ? '' : 'none';
+  document.getElementById('g-summary-row').style.display = hasGoals ? '' : 'none';
+
+  // Update 3.4 content
+  update34Content(postype);
+  // Update section numbers
+  updateSectionNumbers(hasGoals);
+  // Recalculate
+  calcAll();
+}
+
+function update34Content(postype) { /* both 3.4 blocks always visible */ }
+
+function updateSectionNumbers(hasGoals) {
+  if (hasGoals) {
+    document.getElementById('sec-num-open').textContent = '7';
+    document.getElementById('sec-num-score').textContent = '8';
+    document.getElementById('sec-num-sig').textContent = '9';
+  } else {
+    document.getElementById('sec-num-open').textContent = '6';
+    document.getElementById('sec-num-score').textContent = '7';
+    document.getElementById('sec-num-sig').textContent = '8';
+  }
+}
+
+// --------------------
+// SCORE BUTTONS
+// --------------------
+function setScore(field, val, btn) {
+  scores[field] = val;
+  // Update buttons in same group
+  var btns = document.querySelectorAll('[data-field="' + field + '"]');
+  btns.forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  calcAll();
+}
+
+// --------------------
+// COMMENT VALIDATION
+// --------------------
+function onCommentInput(field) {
+  var ta = document.getElementById('comment-' + field);
+  if (ta && ta.value.trim().length > 0) {
+    ta.classList.remove('invalid');
+  }
+}
+
+// --------------------
+// STATUS BUTTONS (GOALS)
+// --------------------
+function setStatus(goal, status, btn) {
+  goalStatuses[goal] = status;
+  var row = btn.closest('.status-row');
+  var btns = row.querySelectorAll('.status-btn');
+  btns.forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  // If "needs-final" on 3-month, disable score
+  var scoreRow = btn.closest('.goal-block-body').querySelector('.score-row');
+  var commentTa = btn.closest('.goal-block-body').querySelector('textarea');
+  if (status === 'needs-final' && annexStage === '3month') {
+    scoreRow.style.opacity = '0.4';
+    scoreRow.style.pointerEvents = 'none';
+    if (commentTa) { commentTa.style.opacity = '0.4'; commentTa.readOnly = true; }
+    delete scores[goal];
+    var scoreBtns = scoreRow.querySelectorAll('.score-btn');
+    scoreBtns.forEach(function(b) { b.classList.remove('active'); });
+  } else {
+    scoreRow.style.opacity = '';
+    scoreRow.style.pointerEvents = '';
+    if (commentTa) { commentTa.style.opacity = ''; commentTa.readOnly = false; }
+  }
+  calcGoalAvg();
+}
+
+// --------------------
+// STAGE CHANGE
+// --------------------
+function onStageChange() {
+  var stage = document.querySelector('[name="stage"]:checked');
+  var monitorOpt = document.querySelector('.rec-option.rec-monitor');
+  var goalsCont = document.getElementById('goals-container');
+  if (stage && stage.value === '5month') {
+    if (monitorOpt) monitorOpt.style.display = 'none';
+    if (goalsCont) {
+      goalsCont.classList.add('stage-5month');
+      annexStage = '5month';
+    }
+  } else {
+    if (monitorOpt) monitorOpt.style.display = '';
+    if (goalsCont) {
+      goalsCont.classList.remove('stage-5month');
+      annexStage = '3month';
+    }
+  }
+  calcAll();
+}
+
+function onAnnexStageChange() {
+  var radios = document.querySelectorAll('[name="ann-stage"]');
+  radios.forEach(function(r) {
+    if (r.checked) annexStage = r.value;
+  });
+  // Show/hide needs-final buttons based on stage
+  var goalsCont = document.getElementById('goals-container');
+  if (goalsCont) {
+    if (annexStage === '5month') {
+      goalsCont.classList.add('stage-5month');
+      // If any goal was set to needs-final, clear it
+      GOAL_FIELDS.forEach(function(g) {
+        if (goalStatuses[g] === 'needs-final') {
+          goalStatuses[g] = null;
+          var blockBody = document.querySelector('[data-goal="' + g + '"]').closest('.goal-block-body');
+          var btnRow = blockBody.querySelector('.status-row');
+          if (btnRow) btnRow.querySelectorAll('.status-btn').forEach(function(b) { b.classList.remove('active'); });
+          var scoreRow = blockBody.querySelector('.score-row');
+          var commentTa = blockBody.querySelector('textarea');
+          scoreRow.style.opacity = '';
+          scoreRow.style.pointerEvents = '';
+          if (commentTa) { commentTa.style.opacity = ''; commentTa.readOnly = false; }
+          delete scores[g];
+          scoreRow.querySelectorAll('.score-btn').forEach(function(b) { b.classList.remove('active'); });
+        }
+      });
+    } else {
+      goalsCont.classList.remove('stage-5month');
+    }
+  }
+  // Re-process statuses for goals marked needs-final
+  GOAL_FIELDS.forEach(function(g) {
+    if (goalStatuses[g] === 'needs-final') {
+      var blockBody = document.querySelector('[data-goal="' + g + '"]').closest('.goal-block-body');
+      var scoreRow = blockBody.querySelector('.score-row');
+      var commentTa = blockBody.querySelector('textarea');
+      if (annexStage === '3month') {
+        scoreRow.style.opacity = '0.4';
+        scoreRow.style.pointerEvents = 'none';
+        if (commentTa) { commentTa.style.opacity = '0.4'; commentTa.readOnly = true; }
+        delete scores[g];
+        var scoreBtns = scoreRow.querySelectorAll('.score-btn');
+        scoreBtns.forEach(function(b) { b.classList.remove('active'); });
+      }
+    }
+  });
+  calcGoalAvg();
+}
+
+// --------------------
+// CALCULATIONS
+// --------------------
+function avg(fields) {
+  var vals = fields.filter(function(f) { return scores[f] != null; }).map(function(f) { return scores[f]; });
+  if (vals.length === 0) return null;
+  return vals.reduce(function(a,b) { return a+b; }, 0) / vals.length;
+}
+function avgA() {
+  // Block A = a1,a2,a3 + best of a4a/a4b (at least one required)
+  var base = ['a1','a2','a3'].filter(function(f){return scores[f]!=null;}).map(function(f){return scores[f];});
+  var a4vals = ['a4a','a4b'].filter(function(f){return scores[f]!=null;}).map(function(f){return scores[f];});
+  var all = base.concat(a4vals);
+  if (all.length === 0) return null;
+  return all.reduce(function(a,b){return a+b;},0) / all.length;
+}
+function toggle34a() {
+  var chkA = document.getElementById('chk-3-4a');
+  var bodyA = document.getElementById('body-3-4a');
+  var blockB = document.getElementById('block-3-4b');
+  bodyA.style.display = chkA.checked ? '' : 'none';
+  // Hide entire block B when A is checked
+  blockB.style.display = chkA.checked ? 'none' : '';
+  if (!chkA.checked) { delete scores['a4a']; document.querySelectorAll('[data-field="a4a"]').forEach(function(b){b.classList.remove('active');}); }
+  if (chkA.checked) {
+    delete scores['a4b'];
+    document.querySelectorAll('[data-field="a4b"]').forEach(function(b){b.classList.remove('active');});
+    var chkB = document.getElementById('chk-3-4b');
+    if (chkB) chkB.checked = false;
+    var bodyB = document.getElementById('body-3-4b');
+    if (bodyB) bodyB.style.display = 'none';
+  }
+  validate34req(); calcAll();
+}
+function toggle34b() {
+  var chkB = document.getElementById('chk-3-4b');
+  var bodyB = document.getElementById('body-3-4b');
+  var blockA = document.getElementById('block-3-4a');
+  bodyB.style.display = chkB.checked ? '' : 'none';
+  // Hide entire block A when B is checked
+  blockA.style.display = chkB.checked ? 'none' : '';
+  if (!chkB.checked) { delete scores['a4b']; document.querySelectorAll('[data-field="a4b"]').forEach(function(b){b.classList.remove('active');}); }
+  if (chkB.checked) {
+    delete scores['a4a'];
+    document.querySelectorAll('[data-field="a4a"]').forEach(function(b){b.classList.remove('active');});
+    var chkA = document.getElementById('chk-3-4a');
+    if (chkA) chkA.checked = false;
+    var bodyA = document.getElementById('body-3-4a');
+    if (bodyA) bodyA.style.display = 'none';
+  }
+  validate34req(); calcAll();
+}
+function validate34req() {
+  var a = document.getElementById('chk-3-4a').checked;
+  var b = document.getElementById('chk-3-4b').checked;
+  var msg = document.getElementById('req-34-msg');
+  if (!a && !b) msg.style.display=''; else msg.style.display='none';
+}
+
+function calcGoalAvg() {
+  // All goals with a title (total pool)
+  var titledGoals = GOAL_FIELDS.filter(function(g) {
+    var idx = GOAL_FIELDS.indexOf(g) + 1;
+    var titleEl = document.getElementById('goal-' + idx + '-title');
+    return titleEl && titleEl.value.trim() !== '';
+  });
+  // Scored goals (exclude needs-final on 3month)
+  var activeGoals = titledGoals.filter(function(g) {
+    if (goalStatuses[g] === 'needs-final' && annexStage === '3month') return false;
+    return scores[g] != null;
+  });
+  var total = activeGoals.reduce(function(s, g) { return s + scores[g]; }, 0);
+  var count = activeGoals.length;
+  var totalTitled = titledGoals.length;
+  var gavg = count > 0 ? (total / count) : null;
+  // Update displays
+  var d1 = document.getElementById('score-g-display');
+  var d2 = document.getElementById('avg-g-sum');
+  var d3 = document.getElementById('goal-avg-final');
+  var d4 = document.getElementById('counted-goals');
+  var txt = gavg !== null ? gavg.toFixed(2) : '—';
+  if (d1) d1.textContent = txt;
+  if (d2) d2.textContent = txt;
+  if (d3) d3.textContent = txt;
+  if (d4) d4.textContent = totalTitled > 0 ? count + '/' + totalTitled : '—';
+  if (gavg !== null) scores['g'] = gavg;
+  else delete scores['g'];
+  calcAll();
+}
+
+function calcAll() {
+  if (!currentPos) return;
+  var w = WEIGHTS[currentPos];
+  var aAvg = avgA();
+  var bAvg = avg(BLOCK_B_FIELDS);
+  var gAvg = currentPos === 'managerial-goals' ? (scores['g'] || null) : null;
+  // Display block averages
+  document.getElementById('avg-a').textContent = aAvg !== null ? aAvg.toFixed(2) : '—';
+  document.getElementById('avg-b').textContent = bAvg !== null ? bAvg.toFixed(2) : '—';
+  document.getElementById('pct-a').textContent = (w.a * 100) + '%';
+  document.getElementById('pct-b').textContent = (w.b * 100) + '%';
+  if (currentPos === 'managerial-goals') {
+    document.getElementById('avg-g-sum').textContent = gAvg !== null ? gAvg.toFixed(2) : '—';
+    document.getElementById('pct-g').textContent = '40%';
+  }
+  // Weighted
+  var wa = aAvg !== null ? aAvg * w.a : null;
+  var wb = bAvg !== null ? bAvg * w.b : null;
+  var wg = (gAvg !== null && currentPos === 'managerial-goals') ? gAvg * w.g : null;
+  document.getElementById('weighted-a').textContent = wa !== null ? wa.toFixed(2) : '—';
+  document.getElementById('weighted-b').textContent = wb !== null ? wb.toFixed(2) : '—';
+  if (currentPos === 'managerial-goals') {
+    document.getElementById('weighted-g').textContent = wg !== null ? wg.toFixed(2) : '—';
+  }
+  // Final
+  var allReady;
+  if (currentPos === 'managerial-goals') {
+    allReady = wa !== null && wb !== null && wg !== null;
+  } else {
+    allReady = wa !== null && wb !== null;
+  }
+  var finalScore = null;
+  var formulaStr = '—';
+  if (allReady) {
+    if (currentPos === 'operational') {
+      finalScore = aAvg * 0.65 + bAvg * 0.35;
+      formulaStr = '(A×0.65) + (B×0.35)';
+    } else if (currentPos === 'office') {
+      finalScore = aAvg * 0.50 + bAvg * 0.50;
+      formulaStr = '(A×0.50) + (B×0.50)';
+    } else if (currentPos === 'managerial-goals') {
+      finalScore = aAvg * 0.30 + bAvg * 0.30 + gAvg * 0.40;
+      formulaStr = '(A×0.30) + (B×0.30) + (G×0.40)';
+    } else if (currentPos === 'managerial-no-goals') {
+      finalScore = aAvg * 0.35 + bAvg * 0.65;
+      formulaStr = '(A×0.35) + (B×0.65)';
+    }
+  }
+  var fsEl = document.getElementById('final-score');
+  var rsEl = document.getElementById('result-score');
+  var rtEl = document.getElementById('result-text');
+  var rbEl = document.getElementById('result-badge');
+  var sfEl = document.getElementById('score-formula');
+  sfEl.textContent = formulaStr;
+  var aIn = document.getElementById('avg-a-inline');
+  var bIn = document.getElementById('avg-b-inline');
+  var paIn = document.getElementById('pct-a-inline');
+  var pbIn = document.getElementById('pct-b-inline');
+  var waIn = document.getElementById('weighted-a-inline');
+  var wbIn = document.getElementById('weighted-b-inline');
+  if (aIn) aIn.textContent = aAvg !== null ? aAvg.toFixed(2) : '—';
+  if (bIn) bIn.textContent = bAvg !== null ? bAvg.toFixed(2) : '—';
+  if (paIn) paIn.textContent = currentPos ? (w.a * 100) + '%' : '—';
+  if (pbIn) pbIn.textContent = currentPos ? (w.b * 100) + '%' : '—';
+  if (waIn) waIn.textContent = wa !== null ? wa.toFixed(2) : '—';
+  if (wbIn) wbIn.textContent = wb !== null ? wb.toFixed(2) : '—';
+  if (finalScore !== null) {
+    var fs = finalScore.toFixed(2);
+    fsEl.textContent = fs;
+    rsEl.textContent = fs;
+    // Determine recommendation
+    var rec = determineRec(finalScore, aAvg, bAvg);
+    applyRecDisplay(rec, rtEl, rbEl);
+    autoSelectRec(rec);
+  } else {
+    fsEl.textContent = '—';
+    rsEl.textContent = '—';
+    rtEl.textContent = 'შეავსეთ ყველა ბლოკი ავტომატური შედეგისთვის.';
+    rbEl.className = 'rec-badge pending';
+    rbEl.textContent = 'გამოთვლა მიმდინარეობს...';
+  }
+}
+
+function determineRec(final, aAvg, bAvg) {
+  var stage = document.querySelector('[name="stage"]:checked');
+  var is3month = stage && stage.value === '3month';
+  // New thresholds: 3.0 pass, 2.5-2.99 monitor (3-month only), <2.5 terminate
+  if (aAvg < 2.5 || bAvg < 2.5) return 'terminate';
+  if (final < 2.5) return 'terminate';
+  if (final >= 3.0 && aAvg >= 3.0 && bAvg >= 3.0) return 'pass';
+  if (final >= 2.5 && final < 3.0 && aAvg >= 2.5 && bAvg >= 2.5 && is3month) return 'monitor';
+  if (!is3month && final < 3.0) return 'terminate';
+  return 'pending';
+}
+
+function applyRecDisplay(rec, rtEl, rbEl) {
+  var noteEl = document.getElementById('result-note');
+  var stageDisp = document.getElementById('stage-display');
+  var is3month = stageDisp && stageDisp.textContent.indexOf('3') !== -1;
+  var is5month = stageDisp && stageDisp.textContent.indexOf('5') !== -1;
+
+  var tips = {
+    'pass': 'საბოლოო შეწონილი ქულა >= 3.0 და ყველა ბლოკის საშუალო >= 3.0.',
+    'monitor': 'საბოლოო შეწონილი ქულა 2.5–2.99 და ყველა ბლოკის საშუალო >= 2.5. მხოლოდ 3-თვიანი შეფასებისას.',
+    'terminate': 'საბოლოო შეწონილი ქულა < 2.5, ან ბლოკის საშუალო < 2.5, ან კრიტიკული დარღვევა.'
+  };
+
+  if (rec === 'pass') {
+    if (is3month) {
+      rtEl.textContent = 'მიმდინარე მოლოდინებს აკმაყოფილებს';
+      if (noteEl) noteEl.textContent = 'დასაქმებული აკმაყოფილებს მიმდინარე მოლოდინებს. ინიშნება 5-თვიანი საბოლოო შეფასება.';
+    } else {
+      rtEl.textContent = 'გამოსაცდელი ვადა წარმატებით დასრულდა';
+      if (noteEl) noteEl.textContent = 'დასაქმებული აკმაყოფილებს პოზიციისთვის განსაზღვრულ მოლოდინებს. გამოსაცდელი ვადა წარმატებით დასრულდა და შრომითი ურთიერთობა გრძელდება.';
+    }
+    rbEl.className = 'rec-badge pass tip-wrap';
+    rbEl.innerHTML = '✓ ' + rtEl.textContent + '<span class="tip-icon">?</span><span class="tip-box" style="width:260px;">' + tips['pass'] + '</span>';
+  } else if (rec === 'monitor') {
+    rtEl.textContent = 'საჭიროებს დამატებით განვითარებას და მონიტორინგს';
+    if (noteEl) noteEl.textContent = 'დასაქმებული ნაწილობრივ აკმაყოფილებს მიმდინარე მოლოდინებს. ენიჭება განვითარების და მონიტორინგის ეტაპი. შეფასება გაგრძელდება 5-თვიანი საბოლოო შეფასების ეტაპზე.';
+    rbEl.className = 'rec-badge monitor tip-wrap';
+    rbEl.innerHTML = '⚠ განვითარება / მონიტორინგი<span class="tip-icon">?</span><span class="tip-box" style="width:260px;">' + tips['monitor'] + '</span>';
+  } else if (rec === 'terminate') {
+    rtEl.textContent = 'ვერ აკმაყოფილებს მოლოდინებს';
+    if (is3month) {
+      if (noteEl) noteEl.textContent = 'დასაქმებული ვერ აკმაყოფილებს მიმდინარე მოლოდინებს. იწყება შრომითი ურთიერთობის შეწყვეტის პროცესის ინიცირება.';
+    } else {
+      if (noteEl) noteEl.textContent = 'დასაქმებული ვერ აკმაყოფილებს პოზიციისთვის განსაზღვრულ მოლოდინებს. იწყება შრომითი ურთიერთობის შეწყვეტის პროცესის ინიცირება.';
+    }
+    rbEl.className = 'rec-badge terminate tip-wrap';
+    rbEl.innerHTML = '✗ ვერ აკმაყოფილებს<span class="tip-icon">?</span><span class="tip-box" style="width:260px;">' + tips['terminate'] + '</span>';
+  } else {
+    rtEl.textContent = 'შეავსეთ ყველა ბლოკი ავტომატური შედეგისთვის.';
+    rbEl.className = 'rec-badge pending';
+    rbEl.textContent = 'გამოთვლა მიმდინარეობს...';
+    if (noteEl) noteEl.textContent = '';
+  }
+  if (rec !== 'pending') {
+    rbEl.removeEventListener('mouseenter', tipEnter);
+    rbEl.removeEventListener('mouseleave', tipLeave);
+    rbEl.addEventListener('mouseenter', tipEnter);
+    rbEl.addEventListener('mouseleave', tipLeave);
+    rbEl._tipBound = true;
+  }
+}
+
+function autoSelectRec(rec) {
+  var recMap = { 'pass': 'rec-pass', 'monitor': 'rec-monitor', 'terminate': 'rec-terminate' };
+  var options = document.querySelectorAll('.rec-option');
+  options.forEach(function(opt) {
+    opt.classList.remove('selected');
+    opt.style.display = '';
+    var radio = opt.querySelector('input[type="radio"]');
+    if (radio) radio.checked = false;
+  });
+  if (rec && recMap[rec]) {
+    var selected = document.querySelector('.' + recMap[rec]);
+    if (selected) {
+      selected.classList.add('selected');
+      var radio = selected.querySelector('input[type="radio"]');
+      if (radio) radio.checked = true;
+      // Hide others
+      options.forEach(function(opt) {
+        if (!opt.classList.contains(recMap[rec])) opt.style.display = 'none';
+      });
+      var changeLink = document.getElementById('rec-change-link');
+      if (changeLink) changeLink.style.display = '';
+    }
+  }
+}
+
+// --------------------
+// RECOMMENDATION MANUAL SELECT
+// --------------------
+function resetRec() {
+  var options = document.querySelectorAll('.rec-option');
+  options.forEach(function(o) {
+    o.style.display = '';
+    o.classList.remove('selected');
+    var radio = o.querySelector('input[type="radio"]');
+    if (radio) radio.checked = false;
+  });
+  var changeLink = document.getElementById('rec-change-link');
+  if (changeLink) changeLink.style.display = 'none';
+}
+function selectRec(type, el) {
+  var options = document.querySelectorAll('.rec-option');
+  options.forEach(function(o) {
+    o.classList.remove('selected');
+    o.style.display = 'none';
+  });
+  el.style.display = '';
+  el.classList.add('selected');
+  var radio = el.querySelector('input[type="radio"]');
+  if (radio) radio.checked = true;
+  // Show "change" link
+  var changeLink = document.getElementById('rec-change-link');
+  if (changeLink) changeLink.style.display = '';
+}
+
+// --------------------
+// VALIDATION
+// --------------------
+function validateForm() {
+  var errors = [];
+  var allInvalid = [];
+  // Required text/date fields
+  document.querySelectorAll('.req-field').forEach(function(f) {
+    if (!f.value.trim()) {
+      f.classList.add('invalid');
+      allInvalid.push(f);
+    } else {
+      f.classList.remove('invalid');
+    }
+  });
+  if (document.querySelectorAll('.req-field.invalid').length > 0) {
+    errors.push('ყველა სავალდებულო ველი (*) უნდა იყოს შევსებული');
+  }
+  // Stage
+  var stageChecked = document.querySelector('[name="stage"]:checked');
+  if (!stageChecked) errors.push('შეარჩიეთ შეფასების ეტაპი');
+  // Position type
+  if (!currentPos) errors.push('შეარჩიეთ პოზიციის ტიპი');
+  // Block A scores + comments
+  BLOCK_A_FIELDS.forEach(function(f, i) {
+    if (scores[f] == null) errors.push('ბლოკი ა — ' + (i+1) + '. კრიტერიუმი: მონიშნეთ ქულა');
+    var ta = document.getElementById('comment-' + f);
+    if (ta && !ta.value.trim()) {
+      ta.classList.add('invalid');
+      errors.push('ბლოკი ა — ' + (i+1) + '. კრიტერიუმი: შეავსეთ კომენტარი');
+    } else if (ta) { ta.classList.remove('invalid'); }
+  });
+  // Block B scores + comments
+  BLOCK_B_FIELDS.forEach(function(f, i) {
+    if (scores[f] == null) errors.push('ბლოკი ბ — ' + (i+1) + '. კრიტერიუმი: მონიშნეთ ქულა');
+    var ta = document.getElementById('comment-' + f);
+    if (ta && !ta.value.trim()) {
+      ta.classList.add('invalid');
+      errors.push('ბლოკი ბ — ' + (i+1) + '. კრიტერიუმი: შეავსეთ კომენტარი');
+    } else if (ta) { ta.classList.remove('invalid'); }
+  });
+
+  // Rec justification
+  var recJust = document.getElementById('rec-justification');
+  if (!recJust.value.trim()) {
+    recJust.classList.add('invalid');
+    errors.push('შეავსეთ საბოლოო რეკომენდაციის დასაბუთება');
+  } else { recJust.classList.remove('invalid'); }
+  // Manager confirmation checkboxes
+  ['conf-mgr-1','conf-mgr-2','conf-mgr-3'].forEach(function(id, i) {
+    var el = document.getElementById(id);
+    if (el && !el.checked) errors.push('ხელმძღვანელის დადასტურება — მოსანიშნი ველი ' + (i+1) + ' სავალდებულოა');
+  });
+  // 3.4 at-least-one
+  var a4aActive = document.getElementById('chk-3-4a') && document.getElementById('chk-3-4a').checked;
+  var a4bActive = document.getElementById('chk-3-4b') && document.getElementById('chk-3-4b').checked;
+  if (!a4aActive && !a4bActive) {
+    errors.push('3.4 კრიტერიუმიდან მინიმუმ ერთის შევსება სავალდებულოა.');
+    document.getElementById('req-34-msg').style.display = '';
+  } else {
+    document.getElementById('req-34-msg').style.display = 'none';
+    if (a4aActive && scores['a4a'] == null) errors.push('3.4ა მომსახურების ხარისხი: მონიშნეთ ქულა');
+    if (a4aActive) { var ta4a = document.getElementById('comment-a4a'); if (ta4a && !ta4a.value.trim()) { ta4a.classList.add('invalid'); errors.push('3.4ა: შეავსეთ კომენტარი'); } else if (ta4a) ta4a.classList.remove('invalid'); }
+    if (a4bActive && scores['a4b'] == null) errors.push('3.4ბ პროცესებთან თანამშრომლობა: მონიშნეთ ქულა');
+    if (a4bActive) { var ta4b = document.getElementById('comment-a4b'); if (ta4b && !ta4b.value.trim()) { ta4b.classList.add('invalid'); errors.push('3.4ბ: შეავსეთ კომენტარი'); } else if (ta4b) ta4b.classList.remove('invalid'); }
+  }
+  // Block G if applicable
+  if (currentPos === 'managerial-goals') {
+    GOAL_FIELDS.forEach(function(g, i) {
+      var skip = goalStatuses[g] === 'needs-final' && annexStage === '3month';
+      if (!skip && scores[g] == null) {
+        // Only require if goal has a title
+        var titleInp = document.getElementById('goal-' + (i+1) + '-title');
+        if (titleInp && titleInp.value.trim()) {
+          errors.push('დანართი 1 — მიზანი ' + (i+1) + ': მონიშნეთ ქულა');
+        }
+      }
+      if (!skip && scores[g] != null) {
+        var ta = document.getElementById('comment-' + g);
+        if (ta && !ta.value.trim()) {
+          ta.classList.add('invalid');
+          errors.push('დანართი 1 — მიზანი ' + (i+1) + ': შეავსეთ კომენტარი');
+        } else if (ta) { ta.classList.remove('invalid'); }
+      }
+    });
+  }
+  // Show result
+  var vMsg = document.getElementById('validation-summary');
+  var vList = document.getElementById('validation-list');
+  if (errors.length > 0) {
+    vMsg.classList.add('visible');
+    vList.innerHTML = '';
+    errors.forEach(function(e) {
+      var li = document.createElement('li');
+      li.textContent = e;
+      vList.appendChild(li);
+    });
+    vMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } else {
+    vMsg.classList.remove('visible');
+    alert('✓ ფორმა სრულყოფილად შევსებულია. შეგიძლიათ ბეჭდვა.');
+  }
+  return errors.length === 0;
+}
+
+function printForm() {
+  if (validateForm()) {
+    window.print();
+  }
+}
+
+function tipEnter(e) {
+  var wrap = this;
+  var box = wrap.querySelector('.tip-box');
+  if (!box) return;
+  box.style.visibility = 'hidden';
+  box.style.display = 'block';
+  box.style.top = '-9999px';
+  box.style.left = '-9999px';
+  var bw = box.offsetWidth || 300;
+  var bh = box.offsetHeight || 60;
+  box.style.visibility = '';
+  var r = wrap.getBoundingClientRect();
+  var vw = window.innerWidth;
+  var vh = window.innerHeight;
+  var left = r.left;
+  if (left + bw > vw - 10) left = vw - bw - 10;
+  if (left < 10) left = 10;
+  var top = r.bottom + 8;
+  if (top + bh > vh - 10) top = r.top - bh - 8;
+  if (top < 10) top = 10;
+  box.style.left = left + 'px';
+  box.style.top = top + 'px';
+}
+function tipLeave() {
+  var box = this.querySelector('.tip-box');
+  if (box) box.style.display = 'none';
+}
+// Tooltip positioning
+document.querySelectorAll('.tip-wrap').forEach(function(wrap) {
+  wrap._tipBound = true;
+  wrap.addEventListener('mouseenter', tipEnter);
+  wrap.addEventListener('mouseleave', tipLeave);
+});
+
+
+function makeGoalBlock(n) {
+  var id = 'g' + n;
+  var is5month = document.querySelector('[name="stage"]:checked') && document.querySelector('[name="stage"]:checked').value === '5month';
+  var nfStyle = is5month ? 'display:none;' : '';
+  return '<div class="goal-block" id="goal-block-' + n + '">' +
+    '<div class="goal-block-header">' +
+      '<span class="goal-num">' + n + '</span>' +
+      '<input type="text" class="goal-title-input req-goal-title" id="goal-' + n + '-title" placeholder="მიზანი ' + n + ' — მიუთითეთ მიზნის დასახელება *" oninput="calcGoalAvg()">' +
+      '<button onclick="removeGoal(' + n + ')" style="margin-left:8px;background:none;border:none;color:var(--gray-500);cursor:pointer;font-size:16px;padding:0 4px;" title="წაშლა">✕</button>' +
+    '</div>' +
+    '<div class="goal-block-body">' +
+      '<div style="font-size:12px;font-weight:bold;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:8px;">სტატუსი:</div>' +
+      '<div class="status-row">' +
+        '<button class="status-btn" onclick="setStatus(\''+id+'\',\'not-started\',this)">არ დაწყებულა</button>' +
+        '<button class="status-btn" onclick="setStatus(\''+id+'\',\'partial\',this)">ნაწილობრივ შესრულდა</button>' +
+        '<button class="status-btn" onclick="setStatus(\''+id+'\',\'done\',this)">შესრულდა</button>' +
+        '<button class="status-btn" onclick="setStatus(\''+id+'\',\'exceeded\',this)">გადააჭარბა მოლოდინებს</button>' +
+        '<button class="status-btn needs-final" style="' + nfStyle + '" onclick="setStatus(\''+id+'\',\'needs-final\',this)">საბოლოო შეფასებას საჭიროებს</button>' +
+      '</div>' +
+      '<div class="score-row" style="margin-bottom:10px;">' +
+        '<span class="score-label">ქულა 1-დან 5-მდე:</span>' +
+        '<button class="score-btn" data-field="'+id+'" data-val="1" onclick="setScore(\''+id+'\',1,this)">1</button>' +
+        '<button class="score-btn" data-field="'+id+'" data-val="2" onclick="setScore(\''+id+'\',2,this)">2</button>' +
+        '<button class="score-btn" data-field="'+id+'" data-val="3" onclick="setScore(\''+id+'\',3,this)">3</button>' +
+        '<button class="score-btn" data-field="'+id+'" data-val="4" onclick="setScore(\''+id+'\',4,this)">4</button>' +
+        '<button class="score-btn" data-field="'+id+'" data-val="5" onclick="setScore(\''+id+'\',5,this)">5</button>' +
+      '</div>' +
+      '<div class="comment-label">სავალდებულო კომენტარი <span style="color:var(--red)">*</span></div>' +
+      '<div class="comment-hint">კონკრეტული სიტუაცია, ქმედება ან ფაქტი (მიუთითეთ თარიღი, ადგილი და კონტექსტი):</div>' +
+      '<textarea id="comment-'+id+'" class="goal-comment" data-goal="'+id+'" placeholder="" oninput="calcGoalAvg()"></textarea>' +
+    '</div>' +
+  '</div>';
+}
+
+var goalCount = 1;
+
+function addGoal() {
+  goalCount++;
+  var cont = document.getElementById('goals-container');
+  var div = document.createElement('div');
+  div.innerHTML = makeGoalBlock(goalCount);
+  cont.appendChild(div.firstChild);
+  // Re-attach tooltip listeners
+  cont.querySelectorAll('.tip-wrap').forEach(function(wrap) {
+    if (!wrap._tipBound) {
+      wrap._tipBound = true;
+      wrap.addEventListener('mouseenter', tipEnter);
+      wrap.addEventListener('mouseleave', tipLeave);
+    }
+  });
+  // Update GOAL_FIELDS
+  if (GOAL_FIELDS.indexOf('g' + goalCount) === -1) GOAL_FIELDS.push('g' + goalCount);
+  // Show/hide add button (max 10)
+  document.getElementById('btn-add-goal').style.display = goalCount >= 10 ? 'none' : '';
+}
+
+function removeGoal(n) {
+  if (goalCount <= 1) return;
+  var block = document.getElementById('goal-block-' + n);
+  if (block) block.parentNode.removeChild(block);
+  delete scores['g' + n];
+  delete goalStatuses['g' + n];
+  GOAL_FIELDS = GOAL_FIELDS.filter(function(f) { return f !== 'g' + n; });
+  // Renumber remaining
+  var cont = document.getElementById('goals-container');
+  var blocks = cont.querySelectorAll('.goal-block');
+  goalCount = blocks.length;
+  blocks.forEach(function(b, i) {
+    var num = i + 1;
+    b.id = 'goal-block-' + num;
+    var numSpan = b.querySelector('.goal-num');
+    if (numSpan) numSpan.textContent = num;
+    var titleInput = b.querySelector('.goal-title-input');
+    if (titleInput) {
+      titleInput.id = 'goal-' + num + '-title';
+      titleInput.placeholder = 'მიზანი ' + num + ' — მიუთითეთ მიზნის დასახელება';
+    }
+    var rmBtn = b.querySelector('[onclick^="removeGoal"]');
+    if (rmBtn) rmBtn.setAttribute('onclick', 'removeGoal(' + num + ')');
+  });
+  document.getElementById('btn-add-goal').style.display = '';
+  calcGoalAvg();
+}
+
+
+function checkBasicInfo() {
+  var fields = ['f-company','f-name','f-position','f-dept','f-manager','f-hr'];
+  var datesOk = document.getElementById('f-startdate')._flatpickrDate && document.getElementById('f-evaldate')._flatpickrDate;
+  var allFilled = datesOk && fields.every(function(id) {
+    var el = document.getElementById(id);
+    return el && el.value.trim() !== '';
+  });
+  var stageChecked = document.querySelector('[name="stage"]:checked');
+  var sec2 = document.getElementById('section-pos-type');
+  if (allFilled && stageChecked && sec2) {
+    sec2.style.display = '';
+  }
+}
+
+
+function autoDetectStage() {
+  var startEl = document.getElementById('f-startdate');
+  var evalEl = document.getElementById('f-evaldate');
+  if (!startEl || !evalEl || !startEl._flatpickrDate || !evalEl._flatpickrDate) return;
+
+  var start = new Date(startEl._flatpickrDate);
+  var evalD = new Date(evalEl._flatpickrDate);
+  if (isNaN(start) || isNaN(evalD)) return;
+
+  // Exact date logic per spec:
+  var limit3 = new Date(start.getFullYear(), start.getMonth() + 3, start.getDate());
+  var limit5 = new Date(start.getFullYear(), start.getMonth() + 5, start.getDate());
+  var limit6 = new Date(start.getFullYear(), start.getMonth() + 6, start.getDate());
+  var months;
+  if (evalD < limit3) {
+    months = 0;  // < start+3mo → შეფასების პერიოდი ჯერ არ დამდგარა
+  } else if (evalD >= limit3 && evalD < limit5) {
+    months = 3;  // >= start+3mo და < start+5mo → 3-თვიანი შუალედური
+  } else if (evalD >= limit5 && evalD < limit6) {
+    months = 5;  // >= start+5mo და < start+6mo → 5-თვიანი საბოლოო
+  } else {
+    months = 7;  // >= start+6mo → გამოსაცდელი ვადა გასულია
+  }
+
+  var stageHint = document.getElementById('stage-hint');
+  if (!stageHint) {
+    stageHint = document.createElement('div');
+    stageHint.id = 'stage-hint';
+    stageHint.style.cssText = 'font-size:12.5px;margin-top:6px;padding:8px 12px;border-radius:4px;';
+    var stageDisp = document.getElementById('stage-display');
+    if (stageDisp) stageDisp.parentNode.insertBefore(stageHint, stageDisp.nextSibling);
+  }
+
+  var disp = document.getElementById('stage-display');
+  if (months >= 3 && months <= 4) {
+    var r3 = document.getElementById('stage-3mo-input');
+    if (r3) { r3.checked = true; r3.dispatchEvent(new Event('change')); }
+    if (disp) { disp.textContent = '3-თვიანი შეფასება (შუალედური)'; disp.style.color = 'var(--navy)'; disp.style.borderColor = 'var(--teal)'; }
+    if (stageHint) { stageHint.textContent = ''; stageHint.style.background = 'none'; stageHint.style.border = 'none'; }
+  } else if (months >= 5 && months <= 6) {
+    var r5 = document.getElementById('stage-5mo-input');
+    if (r5) { r5.checked = true; r5.dispatchEvent(new Event('change')); }
+    if (disp) { disp.textContent = '5-თვიანი შეფასება (საბოლოო)'; disp.style.color = 'var(--navy)'; disp.style.borderColor = 'var(--teal)'; }
+    if (stageHint) { stageHint.textContent = ''; stageHint.style.background = 'none'; stageHint.style.border = 'none'; }
+  } else if (months >= 0 && months < 3) {
+    if (disp) { disp.textContent = '—'; disp.style.color = 'var(--text-muted)'; disp.style.borderColor = 'var(--red)'; }
+    // Block validation — validation will catch this
+    var sec2 = document.getElementById('section-pos-type');
+    if (sec2) sec2.style.display = 'none';
+    if (stageHint) {
+      stageHint.style.background = 'var(--red-light)';
+      stageHint.style.color = 'var(--red)';
+      stageHint.style.padding = '8px 12px';
+      stageHint.style.border = '1px solid #f0a090';
+      stageHint.style.fontSize = '12.5px';
+      stageHint.textContent = '⚠ შეფასების პერიოდი ჯერ არ დამდგარა';
+    }
+  } else if (months > 6) {
+    if (disp) { disp.textContent = '—'; disp.style.color = 'var(--text-muted)'; disp.style.borderColor = 'var(--red)'; }
+    var sec2b = document.getElementById('section-pos-type');
+    if (sec2b) sec2b.style.display = 'none';
+    if (stageHint) {
+      stageHint.style.background = 'var(--red-light)';
+      stageHint.style.color = 'var(--red)';
+      stageHint.style.padding = '10px 14px';
+      stageHint.style.border = '1px solid #f0a090';
+      stageHint.style.borderLeft = '4px solid var(--red)';
+      stageHint.style.borderRadius = '6px';
+      stageHint.style.fontSize = '13px';
+      stageHint.style.fontWeight = 'bold';
+      stageHint.style.marginTop = '8px';
+      stageHint.textContent = '⚠ გამოსაცდელი ვადა გასულია';
+    }
+  } else {
+    if (disp) { disp.textContent = '—'; disp.style.borderColor = 'var(--border)'; }
+    if (stageHint) stageHint.textContent = '';
+  }
+}
+
+
+
+
+
+
+
+
+function autoResizeTA(el) {
+  el.style.height = 'auto';
+  el.style.height = el.scrollHeight + 'px';
+}
+
+
+function sendToHR() {
+  if (!validateForm()) return;
+
+  var company = document.getElementById('f-company').value || '\u2014';
+  var empName = document.getElementById('f-name').value || '\u2014';
+  var position = document.getElementById('f-position').value || '\u2014';
+  var dept = document.getElementById('f-dept').value || '\u2014';
+  var startDate = document.getElementById('f-startdate').value || '\u2014';
+  var evalDate = document.getElementById('f-evaldate').value || '\u2014';
+  var stageDisp = document.getElementById('stage-display');
+  var stage = stageDisp ? stageDisp.textContent : '\u2014';
+  var posRow = document.querySelector('#pos-table tbody tr.selected-row td:nth-child(2)');
+  var posTypeText = posRow ? posRow.textContent.trim() : '\u2014';
+  var aAvg = document.getElementById('avg-a').textContent || '\u2014';
+  var bAvg = document.getElementById('avg-b').textContent || '\u2014';
+  var finalScore = document.getElementById('final-score').textContent || '\u2014';
+  var resultEl = document.getElementById('result-text');
+  var result = resultEl ? resultEl.textContent : '\u2014';
+  var noteEl = document.getElementById('result-note');
+  var note = noteEl ? noteEl.textContent : '';
+  var justification = document.getElementById('rec-justification').value || '\u2014';
+  var open1 = document.getElementById('open-a').value || '\u2014';
+  var open2 = document.getElementById('open-b').value || '\u2014';
+  var open3 = document.getElementById('open-c').value || '\u2014';
+
+  var n = '\n';
+  var body =
+    '*** \u2193 \u10e8\u10d4\u10e4\u10d0\u10e1\u10d4\u10d1\u10d8\u10e1 PDF \u10e4\u10d0\u10d8\u10da\u10d8 \u10db\u10d8\u10d0\u10d1\u10d4\u10d7 \u10d3\u10d0\u10e1\u10d0\u10e0\u10d4\u10d1\u10da\u10d0\u10d3 (\u10d1\u10d4\u10ed\u10d3\u10d5\u10d0 / PDF -> \u10e6\u10d8\u10da\u10d0\u10d9\u10d8 \"PDF-\u10d0\u10d3 \u10e8\u10d4\u10dc\u10d0\u10ee\u10d5\u10d0\") *** \u2191' + n + n +
+    '\u10d2\u10d0\u10db\u10dd\u10e1\u10d0\u10ea\u10d3\u10d4\u10da\u10d8 \u10d5\u10d0\u10d3\u10d8\u10e1 \u10e8\u10d4\u10e4\u10d0\u10e1\u10d4\u10d1\u10d0' + n +
+    '================================' + n + n +
+    '\u10d9\u10dd\u10db\u10de\u10d0\u10dc\u10d8\u10d0: ' + company + n +
+    '\u10e1\u10d0\u10ee\u10d4\u10da\u10d8, \u10d2\u10d5\u10d0\u10e0\u10d8: ' + empName + n +
+    '\u10de\u10dd\u10d6\u10d8\u10ea\u10d8\u10d0: ' + position + n +
+    '\u10d3\u10d4\u10de\u10d0\u10e0\u10e2\u10d0\u10db\u10d4\u10dc\u10e2\u10d8: ' + dept + n +
+    '\u10e1\u10d0\u10db\u10e3\u10e8\u10d0\u10dd\u10e1 \u10d3\u10d0\u10ec\u10e7\u10d4\u10d1\u10d0: ' + startDate + n +
+    '\u10e8\u10d4\u10e4\u10d0\u10e1\u10d4\u10d1\u10d8\u10e1 \u10d7\u10d0\u10e0\u10d8\u10e6\u10d8: ' + evalDate + n +
+    '\u10e8\u10d4\u10e4\u10d0\u10e1\u10d4\u10d1\u10d8\u10e1 \u10d4\u10e2\u10d0\u10de\u10d8: ' + stage + n +
+    '\u10de\u10dd\u10d6\u10d8\u10ea\u10d8\u10d8\u10e1 \u10e2\u10d8\u10de\u10d8: ' + posTypeText + n + n +
+    '--- \u10e8\u10d4\u10e4\u10d0\u10e1\u10d4\u10d1\u10d8\u10e1 \u10e8\u10d4\u10d3\u10d4\u10d2\u10d4\u10d1\u10d8 ---' + n +
+    '\u10d1\u10da\u10dd\u10d9\u10d8 \u10d0: ' + aAvg + n +
+    '\u10d1\u10da\u10dd\u10d9\u10d8 \u10d1: ' + bAvg + n +
+    '\u10e1\u10d0\u10d1\u10dd\u10da\u10dd\u10dd \u10e5\u10e3\u10da\u10d0: ' + finalScore + n +
+    '\u10e8\u10d4\u10d3\u10d4\u10d2\u10d8: ' + result + n +
+    (note ? '\u10d3\u10d0\u10e1\u10d9\u10d5\u10dc\u10d0: ' + note + n : '') + n +
+    '--- \u10e6\u10d8\u10d0 \u10e8\u10d4\u10e4\u10d0\u10e1\u10d4\u10d1\u10d0 ---' + n +
+    '5.1: ' + open1 + n + n +
+    '5.2: ' + open2 + n + n +
+    '5.3: ' + open3 + n + n +
+    '--- \u10e1\u10d0\u10d1\u10dd\u10da\u10dd\u10dd \u10d3\u10d0\u10e1\u10d0\u10d1\u10e3\u10d7\u10d4\u10d1\u10d0 ---' + n + justification;
+
+  var subject = encodeURIComponent('\u10d2\u10d0\u10db\u10dd\u10e1\u10d0\u10ea\u10d3\u10d4\u10da\u10d8 \u10d5\u10d0\u10d3\u10d8\u10e1 \u10e8\u10d4\u10e4\u10d0\u10e1\u10d4\u10d1\u10d0 | ' + empName + ' | ' + company + ' | ' + evalDate);
+  var hrEmail = document.getElementById('f-hr').value || '';
+
+  // Show reminder before opening mail
+  var reminder = document.createElement('div');
+  reminder.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:99999;display:flex;align-items:center;justify-content:center;';
+  reminder.innerHTML = '<div style="background:white;border-radius:10px;padding:28px 32px;max-width:460px;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,0.3);">' +
+    '<div style="font-size:32px;margin-bottom:12px;">📎</div>' +
+    '<div style="font-size:16px;font-weight:bold;color:#1e2d4a;margin-bottom:10px;">\u10e8\u10d4\u10ee\u10e1\u10d4\u10dc\u10d4\u10d1\u10d0</div>' +
+    '<div style="font-size:13.5px;color:#4a5568;line-height:1.7;margin-bottom:20px;">' +
+    '1. \u10d3\u10d0\u10d0\u10e5\u10d5\u10d8\u10d0\u10dc\u10d4\u10d7 \u10e8\u10d4\u10d1\u10d5\u10d0\u10e0\u10d8 / PDF \u10e6\u10d8\u10da\u10d0\u10d9\u10d8\u10d7 (<strong>\"\uD83D\uDDB6 \u10d1\u10d4\u10ed\u10d3\u10d5\u10d0 / PDF\"</strong>)<br>' +
+    '2. \u10d2\u10d0\u10d3\u10d0\u10d0\u10e0\u10e9\u10d8\u10d4\u10d7 \u10db\u10d4\u10d8\u10da\u10d8 \u10d3\u10d0 <strong>\u10db\u10d8\u10d0\u10d1\u10d4\u10d7 PDF \u10e4\u10d0\u10d8\u10da\u10d8</strong>' +
+    '</div>' +
+    '<button onclick="document.body.removeChild(this.closest(\'[style*=fixed]\'));window.location.href=\'mailto:' + encodeURIComponent(hrEmail) + '?subject=' + subject + '&body=' + encodeURIComponent(body) + '\'" ' +
+    'style="background:#1e2d4a;color:white;border:none;padding:10px 28px;border-radius:6px;font-size:14px;cursor:pointer;margin-right:10px;">\u10db\u10d4\u10d8\u10da\u10d8\u10e1 \u10d2\u10d0\u10ee\u10e1\u10dc\u10d0</button>' +
+    '<button onclick="document.body.removeChild(this.closest(\'[style*=fixed]\'))" ' +
+    'style="background:white;color:#4a5568;border:1.5px solid #ccc;padding:10px 20px;border-radius:6px;font-size:14px;cursor:pointer;">\u10d2\u10d0\u10d3\u10d0\u10ee\u10d4\u10d3\u10d5\u10d0</button>' +
+    '</div>';
+  document.body.appendChild(reminder);
+}
+
+// Init stage
+
+// Init stage option styling
+
+document.querySelectorAll('[name="ann-stage"]').forEach(function(r) {
+  r.addEventListener('change', function() {
+    document.querySelectorAll('#ann-stage-3, #ann-stage-5').forEach(function(s) { s.classList.remove('selected'); });
+    if (r.checked) r.closest('.stage-option').classList.add('selected');
+  });
+});
+</script>
+
+  <script>
+    var startPicker = flatpickr("#f-startdate", {
+      dateFormat: "j M y",
+      locale: { months: { shorthand: ["იან","თებ","მარ","აპრ","მაი","ივნ","ივლ","აგვ","სექ","ოქტ","ნოე","დეკ"], longhand: ["იანვარი","თებერვალი","მარტი","აპრილი","მაისი","ივნისი","ივლისი","აგვისტო","სექტემბერი","ოქტომბერი","ნოემბერი","დეკემბერი"] }, weekdays: { shorthand:["კვ","ორ","სა","ოთ","ხუ","პა","შა"], longhand:["კვირა","ორშაბათი","სამშაბათი","ოთხშაბათი","ხუთშაბათი","პარასკევი","შაბათი"] } },
+      onChange: function(selectedDates, dateStr, instance) {
+        var d = selectedDates[0];
+        if (d) {
+          document.getElementById('f-startdate')._flatpickrDate = d;
+          autoDetectStage(); checkBasicInfo();
+        }
+      }
+    });
+    var evalPicker = flatpickr("#f-evaldate", {
+      dateFormat: "j M y",
+      locale: { months: { shorthand: ["იან","თებ","მარ","აპრ","მაი","ივნ","ივლ","აგვ","სექ","ოქტ","ნოე","დეკ"], longhand: ["იანვარი","თებერვალი","მარტი","აპრილი","მაისი","ივნისი","ივლისი","აგვისტო","სექტემბერი","ოქტომბერი","ნოემბერი","დეკემბერი"] }, weekdays: { shorthand:["კვ","ორ","სა","ოთ","ხუ","პა","შა"], longhand:["კვირა","ორშაბათი","სამშაბათი","ოთხშაბათი","ხუთშაბათი","პარასკევი","შაბათი"] } },
+      onChange: function(selectedDates, dateStr, instance) {
+        var d = selectedDates[0];
+        if (d) {
+          document.getElementById('f-evaldate')._flatpickrDate = d;
+          autoDetectStage(); checkBasicInfo();
+        }
+      }
+    });
+    document.addEventListener("DOMContentLoaded", function() {
+    // Signature date pickers
+    var sigDateIds = ['sig-date','sig-hr-date','emp-sig-date','emp-refusal-date'];
+    sigDateIds.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      flatpickr('#' + id, {
+        dateFormat: "j M y",
+        locale: { months: { shorthand: ["იან","თებ","მარ","აპრ","მაი","ივნ","ივლ","აგვ","სექ","ოქტ","ნოე","დეკ"], longhand: ["იანვარი","თებერვალი","მარტი","აპრილი","მაისი","ივნისი","ივლისი","აგვისტო","სექტემბერი","ოქტომბერი","ნოემბერი","დეკემბერი"] }, weekdays: { shorthand:["კვ","ორ","სა","ოთ","ხუ","პა","შა"], longhand:["კვირა","ორშაბათი","სამშაბათი","ოთხშაბათი","ხუთშაბათი","პარასკევი","შაბათი"] } }
+      });
+    });
+    }); // DOMContentLoaded
+  </script>
+</body>
+</html>
